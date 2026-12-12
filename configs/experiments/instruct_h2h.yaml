@@ -1,0 +1,14 @@
+# Instruct 7B models, code_only prompt, identical settings. Only DiffuCoder-7B-Instruct is generated here;
+# the other three already exist with exactly these settings (runs/legacy):
+#   qwencoder_code_only, dreamcoder_768_code_only, diffucoder_code_only (cpGRPO)
+# Compare: python -m rtlbench report runs/instruct_h2h runs/legacy/{qwencoder,dreamcoder_768,diffucoder}_code_only --overlap
+name: instruct_h2h
+dataset: {name: verilog_eval}
+flow: oneshot
+prompts: [code_only]
+models: [diffucoder-instruct]
+samples: 1
+seed: 0
+params: {max_new_tokens: 768, temperature: 0.1, top_p: 0.95}
+backend_params:
+  hf_diffusion: {steps: 768, alg: entropy, alg_temp: 0.0, eos_penalty: 0.0}

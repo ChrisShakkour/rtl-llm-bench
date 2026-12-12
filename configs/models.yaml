@@ -10,6 +10,10 @@ diffucoder:
   backend: hf_diffusion
   repo: apple/DiffuCoder-7B-cpGRPO
   revision: 98bc42bfd871eeec92fd0a8439ab34f75b405204
+diffucoder-instruct:  # Instruct only, without cpGRPO's reinforcement-learning stage
+  backend: hf_diffusion
+  repo: apple/DiffuCoder-7B-Instruct
+  revision: 4fdd4580064ca5d11808069ce78f88d068753c96
 dream:
   backend: hf_diffusion
   repo: Dream-org/Dream-v0-Instruct-7B

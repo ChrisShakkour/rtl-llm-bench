@@ -92,6 +92,7 @@ exactly. Their prompts are byte-identical to the current templates.
 | Dream-Coder 7B | code_only | 1024 / 0.5 | 17 | 19 | 68 | 11 | 2 | 7 | 32 | 0 | 128 | 128 |
 | Dream-Coder 7B | code_only | 1024 / 0.5, eos_penalty 3 | 15 | 21 | 72 | 12 | 3 | 4 | 28 | 1 | 130 | 129 |
 | DiffuCoder-7B-cpGRPO | code_only | 768 / 0.1 | **40** | 80 | 11 | 13 | 3 | 7 | 0 | 2 | 109 | 78 |
+| DiffuCoder-7B-Instruct | code_only | 768 / 0.1 | 25 | 41 | 37 | 9 | 12 | 10 | 21 | 1 | 277 | 78 |
 | Qwen2.5-Coder-7B-Instruct | code_only | 768 / 0.1 | 47 | 63 | 6 | 24 | 7 | 7 | 1 | 1 | 173 | 3.7 |
 | Qwen2.5-Coder-7B-Instruct | code_only | 1024 / 0.5 | **52** | 65 | 3 | 22 | 5 | 6 | 2 | 1 | 184 | 3.8 |
 
@@ -102,6 +103,20 @@ exactly. Their prompts are byte-identical to the current templates.
   mid-module (10 nearly empty). Dream-Coder's `eos_penalty` targets exactly this.
 - Qwen gains a little at T=0.5 (52 vs 47; pass sets overlap 43, 4 only at 768, 9 only at 1024).
 - Across all four Dream-Coder runs 35 distinct problems pass; 7 of them never pass with Qwen.
+
+### Instruct models head-to-head (code_only, 768 tokens, T=0.1, top-p 0.95, seed 0; 2026-12-12)
+
+`configs/experiments/instruct_h2h.yaml`; report in `runs/instruct_h2h/report.md`.
+
+| Model | Type | Pass | Logic | Build errors | Unfinished | Avg tok | Median s (A100) |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-Coder-7B-Instruct | autoregressive | **47** | 63 | 44 | 1 | 173 | 3.7 |
+| DiffuCoder-7B-cpGRPO | diffusion (Instruct + RL) | **40** | 80 | 34 | 0 | 109 | 78 |
+| DiffuCoder-7B-Instruct | diffusion | 25 | 41 | 68 | 21 | 277 | 78 |
+| Dream-Coder-7B-Instruct | diffusion | 23 | 19 | 98 | 16 | 394 | 81 |
+
+- cpGRPO's reinforcement-learning stage is worth +15 on Verilog (25 -> 40): half the build errors, no unfinished replies.
+- 64 problems pass with at least one model; 17 of them pass only with a diffusion model.
 
 ### Head-to-head: Dream-Coder vs Qwen2.5-Coder-7B-Instruct (code_only prompt, 2026-12-10)
 

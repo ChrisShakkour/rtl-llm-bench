@@ -1,0 +1,12 @@
+# Pipeline check: 3 problems, one model per backend. Sample 0 of Prob001-003 uses the same seeds as the
+# legacy runs, so the HF models should reproduce runs/legacy/*_code_only on these problems.
+name: smoke
+dataset: {name: verilog_eval, problems: [Prob001_zero, Prob002_m2014_q4i, Prob003_step_one]}
+flow: oneshot
+prompts: [code_only]
+models: [diffucoder, qwen-coder, devstral]
+samples: 1
+seed: 0
+params: {max_new_tokens: 768, temperature: 0.1, top_p: 0.95}
+backend_params:
+  hf_diffusion: {steps: 768, alg: entropy, alg_temp: 0.0, eos_penalty: 0.0}

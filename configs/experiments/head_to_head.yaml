@@ -1,0 +1,11 @@
+# All models on the code_only prompt with the same settings (the 2026-12-10/11 comparison, plus Devstral).
+name: head_to_head
+dataset: {name: verilog_eval}
+flow: oneshot
+prompts: [code_only]
+models: [qwen-coder, devstral, diffucoder, dreamcoder]
+samples: 1
+seed: 0
+params: {max_new_tokens: 768, temperature: 0.1, top_p: 0.95}
+backend_params:
+  hf_diffusion: {steps: 768, alg: entropy, alg_temp: 0.0, eos_penalty: 0.0}

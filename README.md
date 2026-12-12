@@ -1,0 +1,157 @@
+# rtl-llm-bench
+
+Autoregressive and diffusion LLMs on RTL generation benchmarks, through one modular flow: the same dataset,
+prompt, flow and scoring for every model, so results differ only in the model and its settings.
+
+```
+dataset ─▶ prompt ─▶ model backend ─▶ flow ─▶ extract code ─▶ simulate vs. reference ─▶ classify ─▶ metrics / report
+```
+
+| Part | Where | Now |
+|---|---|---|
+| Datasets | `rtlbench/datasets/` | verilog-eval v2 spec-to-rtl (156 problems, read only in place) |
+| Prompts | `prompts/*.yaml` (templates), `prompts/*.jsonl` (pre-rendered) | `verilog_eval`, `code_only`, `agent` (AtomRTL's) |
+| Models | `configs/models.yaml`, `rtlbench/backends/` | HF autoregressive (Qwen2.5-Coder), HF diffusion (Dream, Dream-Coder, DiffuCoder), Ollama (Devstral) |
+| Flows | `rtlbench/flows/` | `oneshot` |
+| Validation | `rtlbench/validate/` | AtomRTL's extraction + Icarus simulation (`iverilog -g2012`), failure categories |
+| Metrics | `rtlbench/score.py`, `rtlbench/report.py` | pass@k, failure categories, tokens, time; pairwise overlap, per-problem grid |
+
+## Quick start
+
+Environment: the `dchat` conda env (torch, transformers 4.46.2 for the Dream models' remote code, pyyaml),
+Icarus Verilog 12, Ollama for Ollama models. verilog-eval is expected at `../verilog-eval` (or set
+`$VERILOG_EVAL_DIR`).
+
+```bash
+# see what a config expands to
+python -m rtlbench run configs/experiments/head_to_head.yaml --dry-run
+
+# generate: any number of workers, local or Slurm, share the work and resume after interruptions
+sbatch scripts/worker.sbatch configs/experiments/head_to_head.yaml            # all models in the config
+sbatch scripts/worker.sbatch configs/experiments/head_to_head.yaml --model qwen-coder
+setsid -f tmux new-session -d -s h2h "scripts/worker.sh configs/experiments/head_to_head.yaml > logs/h2h.log 2>&1"
+
+# score and compare
+python -m rtlbench score runs/head_to_head
+python -m rtlbench report runs/head_to_head --overlap [--grid] [--out report.md]
+
+# inspect a prompt
+python -m rtlbench prompt code_only --problem Prob001_zero
+```
+
+## Experiment configs
+
+One YAML file describes an experiment; every list in `params` is a sweep axis, and the runs are
+model x prompt x settings:
+
+```yaml
+name: head_to_head                    # output: runs/head_to_head/<run id>/
+dataset: {name: verilog_eval}         # optional: problems: ["Prob0*"], limit: 10, path: ...
+flow: oneshot
+prompts: [code_only]
+models: [diffucoder, qwen-coder, devstral]
+samples: 1                            # per problem; pass@k needs more
+seed: 0                               # sample seed = seed + problem index + 100003 * sample
+params: {max_new_tokens: 768, temperature: [0.1, 0.5], top_p: 0.95}
+backend_params:
+  hf_diffusion: {steps: 768, alg: entropy, alg_temp: 0.0, eos_penalty: 0.0}
+model_params:
+  dreamcoder: {eos_penalty: [0.0, 3.0]}
+```
+
+Each backend lists the settings it accepts and refuses others, so a setting is never silently ignored.
+`run.json` in each run fixes its settings at the first start; a worker with a changed config stops instead
+of mixing settings in one run.
+
+Adding things:
+- **a model**: an entry in `configs/models.yaml` (an existing backend), or a new class in `rtlbench/backends/`.
+- **a prompt**: a YAML file in `prompts/` with `system` and `user`; placeholders `{spec}`, `{spec_rstrip}`, `{top}`.
+- **a dataset**: a loader in `rtlbench/datasets/` returning `Problem(id, spec, top, test, ref)`.
+- **a flow**: a function in `rtlbench/flows/` (e.g. a repair loop that feeds compile/simulation errors back).
+
+Run layout: `runs/<experiment>/<run id>/{run.json, workers/, <problem>/s<k>/{response.txt, gen.json,
+TopModule.sv, validation.log, validation.json}, results.jsonl, summary.json, summary.md}`.
+
+Slurm: `scripts/worker.sbatch` uses `part-preempt` (idle GPUs only, never preempts anyone; requeued jobs
+resume). Never use `part-skva`: its jobs preempt other users' guest jobs. Ollama models: each job starts its
+own Ollama server on a private port.
+
+## Results
+
+Runs before the package (2026-12-09 to 12-11) are imported into `runs/legacy/` and `runs/legacy_sweep/`
+(`scripts/import_legacy.py`); rescoring them with `rtlbench` reproduces every pass list and failure category
+exactly. Their prompts are byte-identical to the current templates.
+
+### All full runs (156 problems each)
+
+| Model | Prompt | Tokens / T | Pass | Logic | Syntax | Wire in always | Redecl. | Other sem. | Unfinished | Sim timeout | Avg tok | Median s (A100) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Dream-Coder 7B | verilog_eval | 768 / 0.1 | 17 | 14 | 55 | 34 | 15 | 13 | 8 | 0 | 636 | 80 |
+| Dream-Coder 7B | agent | 768 / 0.1 | 9 | 18 | 106 | 0 | 5 | 7 | 11 | 0 | 524 | 99 |
+| Dream-Coder 7B | code_only | 768 / 0.1 | **23** | 19 | 47 | 34 | 8 | 9 | 16 | 0 | 394 | 81 |
+| Dream-Coder 7B | code_only | 1024 / 0.5 | 17 | 19 | 68 | 11 | 2 | 7 | 32 | 0 | 128 | 128 |
+| Dream-Coder 7B | code_only | 1024 / 0.5, eos_penalty 3 | 15 | 21 | 72 | 12 | 3 | 4 | 28 | 1 | 130 | 129 |
+| DiffuCoder-7B-cpGRPO | code_only | 768 / 0.1 | **40** | 80 | 11 | 13 | 3 | 7 | 0 | 2 | 109 | 78 |
+| Qwen2.5-Coder-7B-Instruct | code_only | 768 / 0.1 | 47 | 63 | 6 | 24 | 7 | 7 | 1 | 1 | 173 | 3.7 |
+| Qwen2.5-Coder-7B-Instruct | code_only | 1024 / 0.5 | **52** | 65 | 3 | 22 | 5 | 6 | 2 | 1 | 184 | 3.8 |
+
+(Devstral one-shot from AtomRTL: 53/156 verilog_eval prompt, 70/156 agent prompt.)
+
+- Dream-Coder at 1024 / T=0.5 is worse than at 768 / T=0.1 (17 vs 23): the sweep's +2 on 12 problems was noise.
+  Its 32 unfinished replies are mostly a new failure: 28 end early because an end/pad token is sampled
+  mid-module (10 nearly empty). Dream-Coder's `eos_penalty` targets exactly this.
+- Qwen gains a little at T=0.5 (52 vs 47; pass sets overlap 43, 4 only at 768, 9 only at 1024).
+- Across all four Dream-Coder runs 35 distinct problems pass; 7 of them never pass with Qwen.
+
+### Head-to-head: Dream-Coder vs Qwen2.5-Coder-7B-Instruct (code_only prompt, 2026-12-10)
+
+Same prompts (identical token ids for all 156: both use Qwen's chat template), max 768 new tokens, T=0.1,
+top-p 0.95, seed 0 + problem index, bf16, same scoring. Qwen's own generation_config defaults (T=0.7, top-p 0.8,
+top-k 20, repetition penalty 1.1) are overridden. Qwen decodes left to right and stops at its end token;
+Dream-Coder fills a 768-token canvas in 768 steps (model-card settings). Runs: `runs/legacy/qwencoder_code_only`,
+`runs/legacy/dreamcoder_768_code_only`.
+
+| | Qwen2.5-Coder-7B-Instruct (AR) | Dream-Coder 7B (diffusion) |
+|---|---|---|
+| Pass | **47/156 (30.1%)** | 23/156 (14.7%) |
+| Logic (compiles, wrong) | 63 | 19 |
+| Syntax | 6 | 47 |
+| Wire assigned in always | 24 | 34 |
+| Redeclared | 7 | 8 |
+| Other semantic | 7 | 9 |
+| Unfinished (no endmodule) | 1 | 16 |
+| Sim timeout | 1 | 0 |
+| Avg output tokens | 173 | 394 |
+| Median time/problem on A100 | 3.7 s | 81 s |
+
+Pass sets: 20 both, 27 Qwen only, 3 Dream-Coder only.
+
+### Settings sweep (12 problems, code_only, one setting changed at a time)
+
+Runs in `runs/legacy_sweep/` (`python -m rtlbench report runs/legacy_sweep --grid` for the per-problem grid).
+
+| Config | Pass | Compiles | Syntax | Unfinished |
+|---|---|---|---|---|
+| base (768 tok, 768 steps, entropy, T=0.1) | 3 | 5 | 3 | 2 |
+| alg maskgit_plus / topk_margin | 3 / 3 | 5 / 5 | 3 / 3 | 2 / 2 |
+| steps 384 / 192 | 1 / 0 | 1 / 1 | 10 / 2 | 1 / 9 |
+| length 512 / 1024 | 3 / 5 | 5 / 7 | 4 / 1 | 2 / 2 |
+| temperature 0 / 0.5 | 3 / 5 | 8 / 7 | 1 / 2 | 1 / 0 |
+
+- Fewer steps than tokens breaks the code (duplicated tokens such as `output zero zero` at 2 tokens/step,
+  repetition loops at 4 tokens/step).
+- Unmasking order changes nothing at 1 token/step (byte-identical replies on 11/12 between maskgit_plus and
+  topk_margin).
+- A longer canvas (1024) and T=0.5 look better (+2 passes each) but 12 problems cannot separate that from noise.
+
+## Notes
+
+- **Top-p is applied in chunks.** Dream's sampler sorts the fp32 logits of all 768 masked positions at once and
+  OOMs next to the 15 GB of weights on a 20 GB RTX A4500. `rtlbench/backends/hf.py` applies the identical nucleus filter
+  through `generation_logits_hook_func`, 64 rows at a time, and calls the sampler with `top_p=None`.
+- **Cost.** Without a KV cache every step re-runs the whole sequence: ~199 s per problem at 768 steps on the
+  A4500 (short prompt), independent of how long the actual reply is. The pilot (`runs/legacy/pilot_ve_768`, first 5
+  problems) passed 3/5.
+- Per-problem seeds are `seed + problem index` (default seed 0).
+- `scripts/legacy/`: the pre-package scripts, kept for reference. `scripts/legacy/build_prompts.py` (AtomRTL
+  env) is how `prompts/agent.jsonl` was built.

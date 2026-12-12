@@ -1,0 +1,26 @@
+# Model registry: name used in experiment configs -> backend and pinned weights.
+# hf_* models load from the Hugging Face cache (pinned revisions); ollama models need `ollama pull <model>`.
+
+# --- diffusion (Dream architecture: masked diffusion, fixed output canvas, no KV cache) ---
+dreamcoder:
+  backend: hf_diffusion
+  repo: Dream-org/Dream-Coder-v0-Instruct-7B
+  revision: 5d9e88c723af9045f362748b5284bdf43d9c501e
+diffucoder:
+  backend: hf_diffusion
+  repo: apple/DiffuCoder-7B-cpGRPO
+  revision: 98bc42bfd871eeec92fd0a8439ab34f75b405204
+dream:
+  backend: hf_diffusion
+  repo: Dream-org/Dream-v0-Instruct-7B
+  revision: 05334cb9faaf763692dcf9d8737c642be2b2a6ae
+
+# --- autoregressive ---
+qwen-coder:  # the model family Dream-Coder and DiffuCoder were adapted from
+  backend: hf_ar
+  repo: Qwen/Qwen2.5-Coder-7B-Instruct
+  revision: c03e6d358207e414f1eca0bb1891e29f1db0e242
+devstral:
+  backend: ollama
+  model: devstral-small-2
+  num_ctx: 16384  # as in AtomRTL; must match across clients or Ollama reloads the model

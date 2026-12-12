@@ -1,0 +1,4 @@
+# verilog-eval's own spec-to-rtl prompt, as AtomRTL --mode oneshot --oneshot-prompt verilog_eval sends it:
+# the spec verbatim, no header, rules or format instructions.
+system: You are a Verilog RTL designer that only writes code using correct Verilog syntax.
+user: "{spec}"

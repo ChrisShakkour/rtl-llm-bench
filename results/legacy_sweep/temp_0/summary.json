@@ -1,0 +1,40 @@
+{
+  "run": "temp_0",
+  "model": "dreamcoder",
+  "prompt": "code_only",
+  "params": {
+    "max_new_tokens": 768,
+    "temperature": 0.0,
+    "top_p": 0.95,
+    "steps": 768,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 12,
+  "samples": 12,
+  "pass@1": 0.25,
+  "passed_any": [
+    "Prob001_zero",
+    "Prob002_m2014_q4i",
+    "Prob005_notgate"
+  ],
+  "pass_samples": 3,
+  "categories": {
+    "pass": 3,
+    "logic": 5,
+    "syntax": 1,
+    "wire_in_always": 2,
+    "redeclared": 0,
+    "other_semantic": 0,
+    "unfinished": 1,
+    "sim_timeout": 0
+  },
+  "syntax_kinds": {
+    "block structure": 1
+  },
+  "truncated": 2,
+  "avg_output_tokens": 263.4,
+  "median_gen_s": 45.0,
+  "total_gen_h": 0.24
+}

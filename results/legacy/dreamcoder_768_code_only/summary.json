@@ -1,0 +1,63 @@
+{
+  "run": "dreamcoder_768_code_only",
+  "model": "dreamcoder",
+  "prompt": "code_only",
+  "params": {
+    "max_new_tokens": 768,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "steps": 768,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 156,
+  "samples": 156,
+  "pass@1": 0.1474,
+  "passed_any": [
+    "Prob001_zero",
+    "Prob002_m2014_q4i",
+    "Prob005_notgate",
+    "Prob007_wire",
+    "Prob008_m2014_q4h",
+    "Prob010_mt2015_q4a",
+    "Prob011_norgate",
+    "Prob012_xnorgate",
+    "Prob014_andgate",
+    "Prob015_vector1",
+    "Prob019_m2014_q4f",
+    "Prob020_mt2015_eq2",
+    "Prob024_hadd",
+    "Prob025_reduction",
+    "Prob038_count15",
+    "Prob044_vectorgates",
+    "Prob051_gates4",
+    "Prob055_conditional",
+    "Prob059_wire4",
+    "Prob061_2014_q4a",
+    "Prob065_7420",
+    "Prob081_7458",
+    "Prob123_bugs_addsubz"
+  ],
+  "pass_samples": 23,
+  "categories": {
+    "pass": 23,
+    "logic": 19,
+    "syntax": 47,
+    "wire_in_always": 34,
+    "redeclared": 8,
+    "other_semantic": 9,
+    "unfinished": 16,
+    "sim_timeout": 0
+  },
+  "syntax_kinds": {
+    "block structure": 27,
+    "non-Verilog construct": 12,
+    "bad literal": 7,
+    "other syntax": 1
+  },
+  "truncated": 23,
+  "avg_output_tokens": 394.2,
+  "median_gen_s": 80.8,
+  "total_gen_h": 3.99
+}

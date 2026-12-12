@@ -1,0 +1,55 @@
+{
+  "run": "dreamcoder_1024_t05_eos3_code_only",
+  "model": "dreamcoder",
+  "prompt": "code_only",
+  "params": {
+    "max_new_tokens": 1024,
+    "temperature": 0.5,
+    "top_p": 0.95,
+    "steps": 1024,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 3.0
+  },
+  "problems": 156,
+  "samples": 156,
+  "pass@1": 0.0962,
+  "passed_any": [
+    "Prob001_zero",
+    "Prob002_m2014_q4i",
+    "Prob003_step_one",
+    "Prob005_notgate",
+    "Prob007_wire",
+    "Prob008_m2014_q4h",
+    "Prob010_mt2015_q4a",
+    "Prob011_norgate",
+    "Prob013_m2014_q4e",
+    "Prob014_andgate",
+    "Prob015_vector1",
+    "Prob019_m2014_q4f",
+    "Prob020_mt2015_eq2",
+    "Prob022_mux2to1",
+    "Prob059_wire4"
+  ],
+  "pass_samples": 15,
+  "categories": {
+    "pass": 15,
+    "logic": 21,
+    "syntax": 72,
+    "wire_in_always": 12,
+    "redeclared": 3,
+    "other_semantic": 4,
+    "unfinished": 28,
+    "sim_timeout": 1
+  },
+  "syntax_kinds": {
+    "block structure": 40,
+    "other syntax": 21,
+    "non-Verilog construct": 8,
+    "bad literal": 3
+  },
+  "truncated": 4,
+  "avg_output_tokens": 130.1,
+  "median_gen_s": 137.7,
+  "total_gen_h": 8.83
+}

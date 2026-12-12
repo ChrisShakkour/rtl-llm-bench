@@ -1,0 +1,37 @@
+{
+  "run": "steps_192",
+  "model": "dreamcoder",
+  "prompt": "code_only",
+  "params": {
+    "max_new_tokens": 768,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "steps": 192,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 12,
+  "samples": 12,
+  "pass@1": 0.0,
+  "passed_any": [],
+  "pass_samples": 0,
+  "categories": {
+    "pass": 0,
+    "logic": 1,
+    "syntax": 2,
+    "wire_in_always": 0,
+    "redeclared": 0,
+    "other_semantic": 0,
+    "unfinished": 9,
+    "sim_timeout": 0
+  },
+  "syntax_kinds": {
+    "other syntax": 1,
+    "block structure": 1
+  },
+  "truncated": 5,
+  "avg_output_tokens": 408.6,
+  "median_gen_s": 11.7,
+  "total_gen_h": 0.06
+}

@@ -1,0 +1,19 @@
+{
+  "experiment": "legacy",
+  "run": "qwencoder_1024_t05_code_only",
+  "model": "qwen-coder",
+  "backend": "hf_ar",
+  "flow": "oneshot",
+  "prompt": "code_only",
+  "dataset": {
+    "name": "verilog_eval"
+  },
+  "params": {
+    "max_new_tokens": 1024,
+    "temperature": 0.5,
+    "top_p": 0.95
+  },
+  "samples": 1,
+  "seed": 0,
+  "imported_from": "qwencoder_1024_t05_code_only"
+}

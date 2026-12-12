@@ -73,10 +73,15 @@ Run layout: `runs/<experiment>/<run id>/{run.json, workers/, <problem>/s<k>/{res
 TopModule.sv, validation.log, validation.json}, results.jsonl, summary.json, summary.md}`.
 
 Slurm: `scripts/worker.sbatch` uses `part-preempt` (idle GPUs only, never preempts anyone; requeued jobs
-resume). Never use `part-skva`: its jobs preempt other users' guest jobs. Ollama models: each job starts its
+resume). The account and partition names in `scripts/worker.sbatch` are for our cluster; change them for yours. Ollama models: each job starts its
 own Ollama server on a private port.
 
 ## Results
+
+`results/` holds every published run (`scripts/export_results.py`): `run.json` (settings, pinned model
+revision, prompt hash), `summary.json`/`summary.md`, `samples.jsonl` (each reply, the extracted design, its
+validation status and failure category, tokens, time, GPU) and a `report.md` per experiment. `runs/` is the
+local working copy and is not committed.
 
 Runs before the package (2026-12-09 to 12-11) are imported into `runs/legacy/` and `runs/legacy_sweep/`
 (`scripts/import_legacy.py`); rescoring them with `rtlbench` reproduces every pass list and failure category

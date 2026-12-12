@@ -1,0 +1,38 @@
+{
+  "run": "pilot_ve_768",
+  "model": "dreamcoder",
+  "prompt": "verilog_eval",
+  "params": {
+    "max_new_tokens": 768,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "steps": 768,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 5,
+  "samples": 5,
+  "pass@1": 0.6,
+  "passed_any": [
+    "Prob001_zero",
+    "Prob002_m2014_q4i",
+    "Prob003_step_one"
+  ],
+  "pass_samples": 3,
+  "categories": {
+    "pass": 3,
+    "logic": 0,
+    "syntax": 0,
+    "wire_in_always": 1,
+    "redeclared": 0,
+    "other_semantic": 1,
+    "unfinished": 0,
+    "sim_timeout": 0
+  },
+  "syntax_kinds": {},
+  "truncated": 0,
+  "avg_output_tokens": 435.2,
+  "median_gen_s": 199.0,
+  "total_gen_h": 0.28
+}

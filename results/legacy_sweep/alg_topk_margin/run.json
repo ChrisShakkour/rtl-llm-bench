@@ -1,0 +1,23 @@
+{
+  "experiment": "legacy_sweep",
+  "run": "alg_topk_margin",
+  "model": "dreamcoder",
+  "backend": "hf_diffusion",
+  "flow": "oneshot",
+  "prompt": "code_only",
+  "dataset": {
+    "name": "verilog_eval"
+  },
+  "params": {
+    "max_new_tokens": 768,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "steps": 768,
+    "alg": "topk_margin",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "samples": 1,
+  "seed": 0,
+  "imported_from": "alg_topk_margin"
+}

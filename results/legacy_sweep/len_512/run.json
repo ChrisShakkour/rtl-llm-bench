@@ -1,0 +1,23 @@
+{
+  "experiment": "legacy_sweep",
+  "run": "len_512",
+  "model": "dreamcoder",
+  "backend": "hf_diffusion",
+  "flow": "oneshot",
+  "prompt": "code_only",
+  "dataset": {
+    "name": "verilog_eval"
+  },
+  "params": {
+    "max_new_tokens": 512,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "steps": 512,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "samples": 1,
+  "seed": 0,
+  "imported_from": "len_512"
+}

@@ -1,0 +1,57 @@
+{
+  "run": "dreamcoder_768_verilog_eval",
+  "model": "dreamcoder",
+  "prompt": "verilog_eval",
+  "params": {
+    "max_new_tokens": 768,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "steps": 768,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 156,
+  "samples": 156,
+  "pass@1": 0.109,
+  "passed_any": [
+    "Prob001_zero",
+    "Prob002_m2014_q4i",
+    "Prob003_step_one",
+    "Prob006_vectorr",
+    "Prob007_wire",
+    "Prob008_m2014_q4h",
+    "Prob010_mt2015_q4a",
+    "Prob015_vector1",
+    "Prob019_m2014_q4f",
+    "Prob024_hadd",
+    "Prob025_reduction",
+    "Prob031_dff",
+    "Prob059_wire4",
+    "Prob061_2014_q4a",
+    "Prob081_7458",
+    "Prob090_circuit1",
+    "Prob123_bugs_addsubz"
+  ],
+  "pass_samples": 17,
+  "categories": {
+    "pass": 17,
+    "logic": 14,
+    "syntax": 55,
+    "wire_in_always": 34,
+    "redeclared": 15,
+    "other_semantic": 13,
+    "unfinished": 8,
+    "sim_timeout": 0
+  },
+  "syntax_kinds": {
+    "block structure": 25,
+    "non-Verilog construct": 14,
+    "other syntax": 10,
+    "bad literal": 6
+  },
+  "truncated": 55,
+  "avg_output_tokens": 636.0,
+  "median_gen_s": 87.5,
+  "total_gen_h": 5.66
+}

@@ -123,6 +123,24 @@ exactly. Their prompts are byte-identical to the current templates.
 - cpGRPO's reinforcement-learning stage is worth +15 on Verilog (25 -> 40): half the build errors, no unfinished replies.
 - 64 problems pass with at least one model; 17 of them pass only with a diffusion model.
 
+### Denoising steps vs quality (DiffuCoder, code_only, 768-token canvas, T=0.1; 2026-12-24)
+
+`configs/experiments/steps_sweep.yaml`; T=768 rows are the instruct_h2h / legacy runs.
+
+| Model | Steps | Tokens/step | Pass | Logic | Build errors | Unfinished | Median s (A100) |
+|---|---|---|---|---|---|---|---|
+| DiffuCoder-7B-Instruct | 64 | 12 | 0 | 0 | 14 | 142 | 6.6 |
+| DiffuCoder-7B-Instruct | 192 | 4 | 7 | 5 | 72 | 72 | 19.6 |
+| DiffuCoder-7B-Instruct | 384 | 2 | 14 | 15 | 106 | 21 | 39.1 |
+| DiffuCoder-7B-Instruct | 768 | 1 | **25** | 41 | 68 | 21 | 78.0 |
+| DiffuCoder-7B-cpGRPO | 64 | 12 | 0 | 4 | 73 | 79 | 6.5 |
+| DiffuCoder-7B-cpGRPO | 192 | 4 | 13 | 10 | 118 | 15 | 19.5 |
+| DiffuCoder-7B-cpGRPO | 384 | 2 | 16 | 25 | 111 | 4 | 39.1 |
+| DiffuCoder-7B-cpGRPO | 768 | 1 | **40** | 80 | 34 | 0 | 78.2 |
+
+- More than one token per step costs most of the accuracy: half the steps keeps 40-56% of the passes, 64 steps keeps none.
+- Time is linear in steps (about 0.1 s per step on an A100 at batch 1), so with this sampler speed has to come from batching or caching, not fewer steps.
+
 ### Head-to-head: Dream-Coder vs Qwen2.5-Coder-7B-Instruct (code_only prompt, 2026-12-10)
 
 Same prompts (identical token ids for all 156: both use Qwen's chat template), max 768 new tokens, T=0.1,

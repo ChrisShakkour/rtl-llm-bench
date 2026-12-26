@@ -1,0 +1,46 @@
+{
+  "run": "diffucoder-instruct__code_only__steps=192",
+  "model": "diffucoder-instruct",
+  "prompt": "code_only",
+  "params": {
+    "max_new_tokens": 768,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "steps": 192,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 156,
+  "samples": 156,
+  "pass@1": 0.0449,
+  "passed_any": [
+    "Prob001_zero",
+    "Prob002_m2014_q4i",
+    "Prob003_step_one",
+    "Prob008_m2014_q4h",
+    "Prob010_mt2015_q4a",
+    "Prob011_norgate",
+    "Prob018_mux256to1"
+  ],
+  "pass_samples": 7,
+  "categories": {
+    "pass": 7,
+    "logic": 5,
+    "syntax": 61,
+    "wire_in_always": 0,
+    "redeclared": 8,
+    "other_semantic": 3,
+    "unfinished": 72,
+    "sim_timeout": 0
+  },
+  "syntax_kinds": {
+    "other syntax": 46,
+    "block structure": 13,
+    "non-Verilog construct": 2
+  },
+  "truncated": 40,
+  "avg_output_tokens": 351.2,
+  "median_gen_s": 19.6,
+  "total_gen_h": 0.77
+}

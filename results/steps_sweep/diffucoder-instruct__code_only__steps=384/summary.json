@@ -1,0 +1,52 @@
+{
+  "run": "diffucoder-instruct__code_only__steps=384",
+  "model": "diffucoder-instruct",
+  "prompt": "code_only",
+  "params": {
+    "max_new_tokens": 768,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "steps": 384,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 156,
+  "samples": 156,
+  "pass@1": 0.0897,
+  "passed_any": [
+    "Prob001_zero",
+    "Prob003_step_one",
+    "Prob007_wire",
+    "Prob008_m2014_q4h",
+    "Prob010_mt2015_q4a",
+    "Prob020_mt2015_eq2",
+    "Prob024_hadd",
+    "Prob025_reduction",
+    "Prob031_dff",
+    "Prob052_gates100",
+    "Prob061_2014_q4a",
+    "Prob081_7458",
+    "Prob087_gates",
+    "Prob132_always_if2"
+  ],
+  "pass_samples": 14,
+  "categories": {
+    "pass": 14,
+    "logic": 15,
+    "syntax": 73,
+    "wire_in_always": 5,
+    "redeclared": 11,
+    "other_semantic": 17,
+    "unfinished": 21,
+    "sim_timeout": 0
+  },
+  "syntax_kinds": {
+    "other syntax": 45,
+    "block structure": 28
+  },
+  "truncated": 15,
+  "avg_output_tokens": 272.8,
+  "median_gen_s": 39.1,
+  "total_gen_h": 1.55
+}

@@ -18,7 +18,7 @@ from rtlbench.score import find_runs
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_KEYS = ("experiment", "run", "model", "model_spec", "backend", "flow", "prompt", "prompt_sha256", "dataset",
-            "params", "swept", "samples", "seed", "created", "imported_from")
+            "params", "swept", "samples", "seed", "batch_size", "batching", "created", "imported_from")
 GEN_KEYS = ("seed", "prompt_tokens", "output_tokens", "truncated", "gen_s")
 
 

@@ -125,6 +125,41 @@ class HFDiffusion(_HF):
         self.mask_id = self.model.config.mask_token_id
         assert self.mask_id is not None, "mask_token_id missing from config"
 
+    def generate_batch(self, conversations, params, seed, num_return_sequences=1, top_p_chunk=64):
+        """One diffusion_generate call for several prompts (left-padded) and/or several samples per prompt.
+
+        Returns one Generation per output row (prompt-major); gen_s is the whole call's time. Outputs differ
+        from generate() for the same seed: the random draws are shared across the batch.
+        """
+        torch.manual_seed(seed)
+        self.tok.padding_side = "left"
+        enc = self.tok.apply_chat_template(conversations, add_generation_prompt=True, return_tensors="pt",
+                                           return_dict=True, padding=True)
+        ids, mask = enc.input_ids.cuda(), enc.attention_mask.cuda()
+        n = params["max_new_tokens"]
+        t = params.get("temperature", 0.0)
+        top_p = params.get("top_p")
+        hook = (chunked_top_p_hook(self.mask_id, t, top_p, chunk=top_p_chunk) if top_p is not None and top_p < 1
+                else lambda step, x, logits: logits)
+        t0 = time.monotonic()
+        with torch.no_grad():
+            res = self.model.diffusion_generate(ids, attention_mask=mask, max_new_tokens=n,
+                                                steps=params.get("steps") or n, temperature=t, top_p=None,
+                                                alg=params.get("alg", "entropy"), alg_temp=params.get("alg_temp", 0.0),
+                                                num_return_sequences=num_return_sequences,
+                                                output_history=False, return_dict_in_generate=True,
+                                                generation_logits_hook_func=hook)
+        torch.cuda.synchronize()
+        dt = time.monotonic() - t0
+        out = []
+        for row in range(res.sequences.shape[0]):
+            raw = self.tok.decode(res.sequences[row, ids.shape[1]:].tolist(), skip_special_tokens=False)
+            text = _cut(raw)
+            plen = int(mask[row // num_return_sequences].sum())
+            out.append(Generation(text, plen, self._count(text), not any(s in raw for s in STOPS), round(dt, 1),
+                                  {"gpu": torch.cuda.get_device_name(0), "batch_rows": res.sequences.shape[0]}))
+        return out
+
     def generate(self, messages, params, seed):
         torch.manual_seed(seed)
         ids, mask = self._encode(messages)

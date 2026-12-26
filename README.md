@@ -141,6 +141,33 @@ exactly. Their prompts are byte-identical to the current templates.
 - More than one token per step costs most of the accuracy: half the steps keeps 40-56% of the passes, 64 steps keeps none.
 - Time is linear in steps (about 0.1 s per step on an A100 at batch 1), so with this sampler speed has to come from batching or caching, not fewer steps.
 
+### Batched diffusion sampling (DiffuCoder-7B-cpGRPO, code_only, 768 tokens / 768 steps, T=0.1, top-p 0.95; 2026-12-26)
+
+`scripts/bench_batch.py` with `configs/experiments/batch_bench.yaml`, one A100 80GB; outputs in `results/batch_bench/`.
+Prompts in a batch are left-padded (`<|dlm_pad|>`, masked out of attention); "8 samples of one prompt" uses
+`num_return_sequences` and needs no padding.
+
+| Case | Rows | s per call | s per sample | vs batch 1 | Peak GB |
+|---|---|---|---|---|---|
+| batch 1 | 1 | 79 | 79.0 | 1.00x | 15.6 |
+| batch 2 | 2 | 154 | 77.0 | 1.03x | 16.9 |
+| batch 4 | 4 | 300 | 75.0 | 1.05x | 19.7 |
+| batch 8 | 8 | 585 | 73.2 | 1.08x | 25.1 |
+| batch 16 | 16 | 1143 | 71.4 | 1.11x | 36.2 |
+| 8 samples of one prompt | 8 | 561 | 70.1 | 1.13x | 25.1 |
+| batch 8, top-p chunk 1024 | 8 | 570 | 71.2 | 1.11x | 25.4 |
+| batch 8, no top-p | 8 | 490 | 61.2 | 1.29x | 25.1 |
+
+Full 156 problems at batch 8 (sorted by prompt length): **41 passed** (batch 1: 40; the 41 include all 40), 0 unfinished,
+12,100 s in total against 12,799 s at batch 1 (about 5% faster).
+
+- Step time grows linearly with batch size: without a KV cache every step runs the whole ~1,000-token sequence through
+  the model, which already keeps the GPU busy at batch 1. Batching pays off only after caching or block-wise decoding
+  shrinks the work per step.
+- Left padding is safe: greedy output for a short prompt in a batch with the longest one differs only in whitespace
+  (`results/batch_bench/sanity.json`), and accuracy is unchanged.
+- The per-row top-p filter costs about 16% of the time at batch 8.
+
 ### Head-to-head: Dream-Coder vs Qwen2.5-Coder-7B-Instruct (code_only prompt, 2026-12-10)
 
 Same prompts (identical token ids for all 156: both use Qwen's chat template), max 768 new tokens, T=0.1,

@@ -1,0 +1,32 @@
+{
+  "experiment": "canvas_sweep",
+  "run": "diffucoder-instruct__code_only__max_new_tokens=512",
+  "model": "diffucoder-instruct",
+  "model_spec": {
+    "backend": "hf_diffusion",
+    "repo": "apple/DiffuCoder-7B-Instruct",
+    "revision": "4fdd4580064ca5d11808069ce78f88d068753c96"
+  },
+  "backend": "hf_diffusion",
+  "flow": "oneshot",
+  "prompt": "code_only",
+  "prompt_sha256": "a2829f3bce74d5b8",
+  "dataset": {
+    "name": "verilog_eval"
+  },
+  "params": {
+    "max_new_tokens": 512,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "swept": {
+    "max_new_tokens": 512
+  },
+  "samples": 1,
+  "seed": 0,
+  "created": "2026-12-27 00:18:10",
+  "git_commit": "73c648bd13623d05db2a1b85b199b1c392355bd8"
+}

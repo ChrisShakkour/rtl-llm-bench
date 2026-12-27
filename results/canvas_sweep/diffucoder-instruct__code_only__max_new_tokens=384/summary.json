@@ -1,0 +1,63 @@
+{
+  "run": "diffucoder-instruct__code_only__max_new_tokens=384",
+  "model": "diffucoder-instruct",
+  "prompt": "code_only",
+  "params": {
+    "max_new_tokens": 384,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 156,
+  "samples": 156,
+  "pass@1": 0.1603,
+  "passed_any": [
+    "Prob001_zero",
+    "Prob002_m2014_q4i",
+    "Prob003_step_one",
+    "Prob005_notgate",
+    "Prob007_wire",
+    "Prob008_m2014_q4h",
+    "Prob010_mt2015_q4a",
+    "Prob011_norgate",
+    "Prob014_andgate",
+    "Prob015_vector1",
+    "Prob020_mt2015_eq2",
+    "Prob027_fadd",
+    "Prob029_m2014_q4g",
+    "Prob031_dff",
+    "Prob042_vector4",
+    "Prob045_edgedetect2",
+    "Prob049_m2014_q4b",
+    "Prob051_gates4",
+    "Prob059_wire4",
+    "Prob061_2014_q4a",
+    "Prob065_7420",
+    "Prob077_wire_decl",
+    "Prob080_timer",
+    "Prob087_gates",
+    "Prob100_fsm3comb"
+  ],
+  "pass_samples": 25,
+  "categories": {
+    "pass": 25,
+    "logic": 43,
+    "syntax": 30,
+    "wire_in_always": 6,
+    "redeclared": 8,
+    "other_semantic": 14,
+    "unfinished": 29,
+    "sim_timeout": 1
+  },
+  "syntax_kinds": {
+    "block structure": 22,
+    "other syntax": 7,
+    "non-Verilog construct": 1
+  },
+  "truncated": 37,
+  "avg_output_tokens": 227.8,
+  "median_gen_s": 24.9,
+  "total_gen_h": 1.16
+}

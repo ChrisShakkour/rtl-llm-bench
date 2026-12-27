@@ -141,6 +141,27 @@ exactly. Their prompts are byte-identical to the current templates.
 - More than one token per step costs most of the accuracy: half the steps keeps 40-56% of the passes, 64 steps keeps none.
 - Time is linear in steps (about 0.1 s per step on an A100 at batch 1), so with this sampler speed has to come from batching or caching, not fewer steps.
 
+### Canvas length (DiffuCoder, code_only, one token per step, T=0.1, top-p 0.95; 2026-12-27)
+
+`configs/experiments/canvas_sweep.yaml` (steps = max_new_tokens); the 768 rows are the instruct_h2h / legacy runs.
+
+| Model | Canvas | Pass | Logic | Build errors | Unfinished | Hit limit | Median s (A100) |
+|---|---|---|---|---|---|---|---|
+| DiffuCoder-7B-Instruct | 256 | 26 | 27 | 47 | 56 | 63 | 13.8 |
+| DiffuCoder-7B-Instruct | 384 | 25 | 43 | 58 | 29 | 37 | 24.9 |
+| DiffuCoder-7B-Instruct | 512 | 24 | 43 | 63 | 25 | 29 | 39.8 |
+| DiffuCoder-7B-Instruct | 768 | 25 | 41 | 68 | 21 | 21 | 78.0 |
+| DiffuCoder-7B-cpGRPO | 256 | **40** | 76 | 32 | 6 | 5 | **13.6** |
+| DiffuCoder-7B-cpGRPO | 384 | 40 | 75 | 40 | 0 | 0 | 24.9 |
+| DiffuCoder-7B-cpGRPO | 512 | 40 | 75 | 41 | 0 | 0 | 39.8 |
+| DiffuCoder-7B-cpGRPO | 768 | 40 | 80 | 34 | 0 | 0 | 78.2 |
+
+- A 256-token canvas is 5.7x faster than 768 at the same accuracy: cpGRPO passes 40 at every size (256 vs 768 differ
+  by 2 problems each way); replies average ~111 tokens, so the rest of the canvas was padding.
+- Reference designs (DiffuCoder tokens, inside a ```verilog block): median 89, p99 517, max 595; 256 fits 89% of
+  them, 384 95.5%, 512 98.7%.
+- Time is linear in canvas length at one token per step: fewer steps and fewer tokens per step.
+
 ### Batched diffusion sampling (DiffuCoder-7B-cpGRPO, code_only, 768 tokens / 768 steps, T=0.1, top-p 0.95; 2026-12-26)
 
 `scripts/bench_batch.py` with `configs/experiments/batch_bench.yaml`, one A100 80GB; outputs in `results/batch_bench/`.

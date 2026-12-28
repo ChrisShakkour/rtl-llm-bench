@@ -16,11 +16,37 @@ dataset ─▶ prompt ─▶ model backend ─▶ flow ─▶ extract code ─�
 | Validation | `rtlbench/validate/` | AtomRTL's extraction + Icarus simulation (`iverilog -g2012`), failure categories |
 | Metrics | `rtlbench/score.py`, `rtlbench/report.py` | pass@k, failure categories, tokens, time; pairwise overlap, per-problem grid |
 
-## Quick start
+## Setup
 
-Environment: the `dchat` conda env (torch, transformers 4.46.2 for the Dream models' remote code, pyyaml),
-Icarus Verilog 12, Ollama for Ollama models. verilog-eval is expected at `../verilog-eval` (or set
-`$VERILOG_EVAL_DIR`).
+Needs Linux x86-64, Python >= 3.10, an NVIDIA GPU with a CUDA 13 driver and ~16 GB of GPU memory per 7B model
+(bf16), and about 15 GB of disk per model. No root access is needed.
+
+```bash
+git clone https://github.com/ChrisShakkour/rtl-llm-bench.git && cd rtl-llm-bench
+git clone -b fix/prob099-port-names https://github.com/ChrisShakkour/verilog-eval.git ../verilog-eval  # or VERILOG_EVAL_DIR
+
+scripts/setup_env.sh        # once: .venv with the pinned packages (requirements.txt) + tools/oss-cad-suite
+source env.sh               # in every new shell: activates .venv, puts yosys / verilator / iverilog on PATH
+python scripts/download_models.py diffucoder qwen-coder     # pinned weights into the HF cache (~15 GB each)
+
+python -m rtlbench run configs/experiments/smoke.yaml       # 3 problems: checks GPU, model and simulator
+python -m rtlbench score runs/smoke
+```
+
+- The results use NVlabs verilog-eval main plus one commit that fixes Prob099's testbench port names and prompt
+  (branch above); upstream main gives the same numbers except on Prob099.
+- `scripts/setup_env.sh` is safe to rerun. `PYTHON=/path/to/python3.12 scripts/setup_env.sh` picks the interpreter.
+- Scoring uses Icarus Verilog 12.0 (conda-forge build, installed into `tools/icarus12` by a standalone
+  micromamba): verilog-eval's testbenches need Icarus 12, and Icarus 14 rejects them. Yosys and Verilator come from
+  oss-cad-suite (GitHub release `OSS_CAD_DATE`, default 2026-12-28) in `tools/oss-cad-suite`. Neither `.venv/` nor
+  `tools/` is committed.
+- Workers (`scripts/worker.sh`, `scripts/*.sbatch`) source `env.sh` themselves and run offline
+  (`HF_HUB_OFFLINE=1`), so download the weights first. The venv and the HF cache must be on a file system the GPU
+  nodes can see. Without a `.venv` the scripts fall back to the conda env `dchat` that produced the results.
+- Ollama models (`devstral`) need Ollama installed separately (`~/.local/ollama/bin` is on the workers' PATH)
+  and `ollama pull <model>`.
+
+## Quick start
 
 ```bash
 # see what a config expands to

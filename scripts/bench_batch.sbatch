@@ -13,9 +13,14 @@
 #SBATCH --output=logs/slurm-%j.out
 set -eo pipefail
 cd "$SLURM_SUBMIT_DIR"
-source "$HOME/miniforge3/etc/profile.d/conda.sh"
-conda activate "${RTLBENCH_ENV:-dchat}"
-export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 PYTHONPATH=.
+if [ -f .venv/bin/activate ]; then
+  source env.sh
+else
+  source "$HOME/miniforge3/etc/profile.d/conda.sh"
+  conda activate "${RTLBENCH_ENV:-dchat}"
+  export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=.
+fi
+export HF_HUB_OFFLINE=1
 echo "=== $(date '+%F %T') job $SLURM_JOB_ID on $(hostname), GPU $(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"
 python -u scripts/bench_batch.py "$@"
 echo "=== $(date '+%F %T') done"

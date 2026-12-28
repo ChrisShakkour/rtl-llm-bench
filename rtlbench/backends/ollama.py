@@ -57,7 +57,7 @@ class Ollama(Backend):
         log = ROOT / "logs" / f"ollama-{host.replace(':', '_')}.log"
         log.parent.mkdir(exist_ok=True)
         self.proc = subprocess.Popen([binary, "serve"], env=env, stdout=open(log, "a"), stderr=subprocess.STDOUT)
-        deadline = time.monotonic() + 60
+        deadline = time.monotonic() + 180  # cold start from NFS plus GPU discovery can take minutes
         while not _alive():
             if self.proc.poll() is not None or time.monotonic() > deadline:
                 raise RuntimeError(f"ollama serve did not start; see {log}")

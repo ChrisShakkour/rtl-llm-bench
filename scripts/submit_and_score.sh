@@ -16,8 +16,12 @@ echo "=== $(date '+%F %T') submitted ${ids[*]} for $config"
 joined=$(IFS=,; echo "${ids[*]}")
 while squeue -h -j "$joined" 2>/dev/null | grep -q .; do sleep 120; done
 echo "=== $(date '+%F %T') all workers left the queue"
-source "$HOME/miniforge3/etc/profile.d/conda.sh"; conda activate "${RTLBENCH_ENV:-dchat}"
-export PATH="$PATH:$HOME/miniforge3/bin"
+if [ -f .venv/bin/activate ]; then
+  source env.sh
+else
+  source "$HOME/miniforge3/etc/profile.d/conda.sh"; conda activate "${RTLBENCH_ENV:-dchat}"
+  export PATH="$PATH:$HOME/miniforge3/bin"
+fi
 left=$(find "runs/$name" -name claim 2>/dev/null | wc -l)
 done_n=$(find "runs/$name" -name response.txt 2>/dev/null | wc -l)
 echo "samples done: $done_n, claims left: $left"

@@ -1,6 +1,10 @@
-# Versions the results were produced with (conda env "dchat"). Icarus Verilog 12 and Ollama are separate installs.
+# Pinned to the versions the results were produced with. Install with scripts/setup_env.sh (creates .venv).
+# torch 2.15.0 from PyPI bundles CUDA 13.2 (needs an NVIDIA driver that supports CUDA 13).
 torch==2.15.0
 transformers==4.46.2   # Dream / DiffuCoder remote code needs 4.46
+tokenizers==0.20.3
+safetensors==0.8.0
 accelerate==1.16.0
 huggingface_hub==0.36.2
+numpy==2.4.6
 pyyaml==6.0.4

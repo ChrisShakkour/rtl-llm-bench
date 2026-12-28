@@ -34,7 +34,7 @@ def _score(p, reply, tmp_path):
 @needs_yosys
 def test_references_pass(tmp_path):
     probs = load_dataset("rtllm")
-    assert len(probs) == 46
+    assert len(probs) == sum(not p.extra["unsupported"] for p in load_dataset("rtllm", include_unsupported=True)) >= 45
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda p: (p.id, _score(p, _as_reply(p), tmp_path)), probs))
     bad = [(i, r["status"], r.get("detail")) for i, r in res if r["status"] != "pass"]

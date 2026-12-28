@@ -12,7 +12,8 @@ Simulation follows RTLLM's makefiles (VCS with -timescale=1ns/1ns) on Icarus 12:
 comes first, and a design passes when the testbench prints "Your Design Passed". The official script counts any
 "pass" in the output; this is stricter and agrees on all 46 included references.
 
-Excluded by default (include_unsupported: true keeps them), because Icarus 12 cannot run them faithfully:
+Excluded by default (include_unsupported: true keeps them): designs whose description names a module the
+testbench does not instantiate (v2.0: freq_divbyeven; v2.1: none), and, because Icarus 12 cannot run them faithfully:
 """
 
 import os
@@ -49,6 +50,15 @@ PASS_RE = re.compile(r"your\s+design\s+passed", re.IGNORECASE)
 FAILURES_RE = re.compile(r"with\s+(\d+)\s*(?:/\s*(\d+))?\s*failures", re.IGNORECASE)
 
 
+def _top_mismatch(top: str, testbench: str) -> str | None:
+    """A version's description can name a module its testbench never instantiates (v2.0 freq_divbyeven asks for
+    freq_diveven); a design that follows the prompt then cannot compile, so such a design is unsupported."""
+    if re.search(rf"^\s*{re.escape(top)}\s+(#|\w)", testbench, re.MULTILINE):
+        return None
+    inst = re.search(r"^\s*(\w+)\s+(?:#\s*\(.*?\)\s*)?\w+\s*\(", testbench, re.MULTILINE | re.DOTALL)
+    return f"the description names module {top} but the testbench instantiates {inst[1] if inst else 'another'}"
+
+
 def default_dir() -> Path:
     return Path(os.environ.get("RTLLM_DIR", ROOT.parent / "RTLLM"))
 
@@ -62,11 +72,12 @@ def load(path: str | None = None, include_unsupported: bool = False) -> list[Pro
         raise FileNotFoundError(f"RTLLM designs missing in {base}: {missing[:5] or 'all'}")
     probs = []
     for name in DESIGNS:
-        if name in UNSUPPORTED and not include_unsupported:
-            continue
         d = dirs[name]
         spec = (d / "design_description.txt").read_text()
         top = re.search(r"Module name:\s*\n?\s*(\w+)", spec)[1]
+        unsupported = UNSUPPORTED.get(name) or _top_mismatch(top, (d / "testbench.v").read_text())
+        if unsupported and not include_unsupported:
+            continue
         ref = next(d.glob("verified_*.v"))
         ref_top = re.search(r"^\s*module\s+(\w+)", ref.read_text(), re.MULTILINE)[1]
         files = sorted(f for f in d.iterdir() if f.name not in ("design_description.txt", "makefile", "testbench.v")
@@ -74,5 +85,5 @@ def load(path: str | None = None, include_unsupported: bool = False) -> list[Pro
         probs.append(Problem(name, spec, top, d / "testbench.v", ref, extra={
             "harness": "rtllm", "category": d.relative_to(base).parts[0], "ref_top": ref_top,
             "files": [str(f) for f in files], "iverilog_flags": IVERILOG_FLAGS.get(name, ["-g2012"]),
-            "unsupported": UNSUPPORTED.get(name)}))
+            "unsupported": unsupported}))
     return probs

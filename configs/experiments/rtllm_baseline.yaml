@@ -1,4 +1,4 @@
-# RTLLM baselines (46 designs Icarus 12 can run; see rtlbench/datasets/rtllm.py). RTLLM references are longer
+# RTLLM v2.0 (9d5f61a) baselines: the 45 designs Icarus 12 can run faithfully (see rtlbench/datasets/rtllm.py). RTLLM references are longer
 # than verilog-eval's (DiffuCoder tokens: median 311, 768 fits 40/46, 1024 fits 43/46), so the diffusion canvas is
 # 1024 at one token per step. code_only_top names each design's module instead of TopModule.
 name: rtllm_baseline

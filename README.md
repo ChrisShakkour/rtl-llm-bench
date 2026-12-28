@@ -9,7 +9,7 @@ dataset ─▶ prompt ─▶ model backend ─▶ flow ─▶ extract code ─�
 
 | Part | Where | Now |
 |---|---|---|
-| Datasets | `rtlbench/datasets/` | verilog-eval v2 spec-to-rtl (156 problems), RTLLM v2.x (46 of 50 designs); both read only in place |
+| Datasets | `rtlbench/datasets/` | verilog-eval v2 spec-to-rtl (156 problems), RTLLM v2.0/v2.1 (45/46 of 50 designs); both read only in place |
 | Prompts | `prompts/*.yaml` (templates), `prompts/*.jsonl` (pre-rendered) | `verilog_eval`, `code_only`, `agent` (AtomRTL's) |
 | Models | `configs/models.yaml`, `rtlbench/backends/` | HF autoregressive (Qwen2.5-Coder), HF diffusion (Dream, Dream-Coder, DiffuCoder), Ollama (Devstral) |
 | Flows | `rtlbench/flows/` | `oneshot` |
@@ -77,11 +77,13 @@ files copied next to it, and pass = the testbench prints "Your Design Passed" (t
 "pass" in the output). The module the testbench instantiates is the one named in the description, which differs
 from the folder or file name for some designs (e.g. `multi_pipe_4bit`, `adder_pipe_64bit`).
 
-All 46 included references pass their testbenches, the Yosys path and the port gate (`tests/test_rtllm.py`). Four are
-excluded by default (`dataset: {name: rtllm, include_unsupported: true}` keeps them) because Icarus 12 cannot run them
+The checked-out commit decides the version; results here use **v2.0** (9d5f61a), as in published work. All included
+references (45 on v2.0, 46 on v2.1) pass their testbenches, the Yosys path and the port gate (`tests/test_rtllm.py`).
+A design whose description names a module the testbench does not instantiate is excluded: on v2.0 that is
+`freq_divbyeven` (the description asks for `freq_diveven`; v2.1 fixes it). Four more are excluded by default (`dataset: {name: rtllm, include_unsupported: true}` keeps them) because Icarus 12 cannot run them
 faithfully: `radix2_div` (its reference fails its own testbench under Icarus, 3/8), `clkgenerator` (testbench race:
 it samples `clk` in the time step the design toggles it), `ring_counter` (whole-array assignment) and `asyn_fifo`
-(`break`). `freq_divbyeven` compiles with `-g2005-sv` because its testbench names an instance `checker`.
+(`break`). On v2.1 `freq_divbyeven` compiles with `-g2005-sv` because its testbench names an instance `checker`.
 
 RTLLM designs are longer than verilog-eval's: references are median 311 DiffuCoder tokens (max 1,697); a 768-token
 canvas fits 40 of 46 and 1,024 fits 43 (`configs/experiments/rtllm_baseline.yaml` uses 1,024).

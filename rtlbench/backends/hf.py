@@ -101,16 +101,68 @@ def chunked_top_p_hook(mask_id: int, temperature: float, top_p: float, chunk: in
     return hook
 
 
+class CommitLogger:
+    """generation_tokens_hook_func for Dream's sampler that records, for every canvas position, the step its token
+    was committed (unmasked), the token, and the model's entropy for that position at that step: the raw
+    distribution (temperature 1, before top-p), read by wrap_logits_hook. (After temperature 0.1 and top-p 0.95 the
+    sampling distribution usually keeps one token, so its entropy is 0 and says nothing.) Only reads, so generation
+    is unchanged.
+
+    result(row) -> {"tau": [...], "entropy": [...], "tokens": [...], "steps": n, "rewrites": k}; tau is -1 for a
+    position never committed and `rewrites` counts committed tokens that changed later (both 0 for Dream).
+    """
+
+    def __init__(self, mask_id: int, prompt_len: int, temperature: float):
+        self.mask_id, self.p0, self.temp = mask_id, prompt_len, temperature if temperature > 0 else 1.0
+        self.prev = self.tau = self.ent = self.step_ent = None
+        self.steps = self.rewrites = 0
+
+    def wrap_logits_hook(self, inner, chunk: int = 64):
+        """Logits hook that stores the raw entropy of every canvas position, then calls the real hook."""
+        def hook(step, x, logits):
+            lg = logits[:, self.p0:]
+            ent = torch.empty(lg.shape[:2], dtype=torch.float32, device=lg.device)
+            flat, out = lg.reshape(-1, lg.shape[-1]), ent.view(-1)
+            for s in range(0, flat.shape[0], chunk):
+                lp = torch.log_softmax(flat[s:s + chunk].float(), dim=-1)
+                out[s:s + chunk] = -(lp.exp() * lp).sum(-1)
+            self.step_ent = ent
+            return inner(step, x, logits)
+        return hook
+
+    def __call__(self, step, x, logits):
+        canvas = x[:, self.p0:]
+        if step is None:
+            self.prev = canvas.clone()
+            self.tau = torch.full(canvas.shape, -1, dtype=torch.long, device=x.device)
+            self.ent = torch.zeros(canvas.shape, dtype=torch.float32, device=x.device)
+            return x
+        new = (self.prev == self.mask_id) & (canvas != self.mask_id)
+        self.rewrites += int(((self.prev != self.mask_id) & (canvas != self.prev)).sum())
+        if new.any():
+            if self.step_ent is not None:
+                self.ent[new] = self.step_ent[new]
+            self.tau[new] = step
+        self.prev = canvas.clone()
+        self.steps = step + 1
+        return x
+
+    def result(self, row: int = 0) -> dict:
+        return {"tau": self.tau[row].tolist(), "entropy": [round(v, 4) for v in self.ent[row].tolist()],
+                "tokens": self.prev[row].tolist(), "steps": self.steps, "rewrites": self.rewrites}
+
+
 class HFDiffusion(_HF):
     """Dream-family masked diffusion (Dream, Dream-Coder, DiffuCoder) via the model's diffusion_generate.
 
     Settings: max_new_tokens (the fixed canvas), steps (denoising passes, default = max_new_tokens, i.e. one
     token per step), temperature, top_p, alg (origin | maskgit_plus | topk_margin | entropy), alg_temp,
-    eos_penalty (Dream-Coder only: lowers the end/pad logit in early steps; 0 = off).
+    eos_penalty (Dream-Coder only: lowers the end/pad logit in early steps; 0 = off), log_commits (record the commit
+    step and entropy of every canvas token in Generation.extra["commits"]; the runner saves it as commits.json).
     """
 
     kind = "hf_diffusion"
-    params = {"max_new_tokens", "steps", "temperature", "top_p", "alg", "alg_temp", "eos_penalty"}
+    params = {"max_new_tokens", "steps", "temperature", "top_p", "alg", "alg_temp", "eos_penalty", "log_commits"}
 
     def __init__(self, repo, revision):
         super().__init__(repo, revision)
@@ -141,6 +193,10 @@ class HFDiffusion(_HF):
         top_p = params.get("top_p")
         hook = (chunked_top_p_hook(self.mask_id, t, top_p, chunk=top_p_chunk) if top_p is not None and top_p < 1
                 else lambda step, x, logits: logits)
+        logger = CommitLogger(self.mask_id, ids.shape[1], t) if params.get("log_commits") else None
+        extra_hooks = {"generation_tokens_hook_func": logger} if logger else {}
+        if logger:
+            hook = logger.wrap_logits_hook(hook)
         t0 = time.monotonic()
         with torch.no_grad():
             res = self.model.diffusion_generate(ids, attention_mask=mask, max_new_tokens=n,
@@ -148,7 +204,7 @@ class HFDiffusion(_HF):
                                                 alg=params.get("alg", "entropy"), alg_temp=params.get("alg_temp", 0.0),
                                                 num_return_sequences=num_return_sequences,
                                                 output_history=False, return_dict_in_generate=True,
-                                                generation_logits_hook_func=hook)
+                                                generation_logits_hook_func=hook, **extra_hooks)
         torch.cuda.synchronize()
         dt = time.monotonic() - t0
         out = []
@@ -156,8 +212,10 @@ class HFDiffusion(_HF):
             raw = self.tok.decode(res.sequences[row, ids.shape[1]:].tolist(), skip_special_tokens=False)
             text = _cut(raw)
             plen = int(mask[row // num_return_sequences].sum())
-            out.append(Generation(text, plen, self._count(text), not any(s in raw for s in STOPS), round(dt, 1),
-                                  {"gpu": torch.cuda.get_device_name(0), "batch_rows": res.sequences.shape[0]}))
+            ex = {"gpu": torch.cuda.get_device_name(0), "batch_rows": res.sequences.shape[0]}
+            if logger:
+                ex["commits"] = logger.result(row)
+            out.append(Generation(text, plen, self._count(text), not any(s in raw for s in STOPS), round(dt, 1), ex))
         return out
 
     def generate(self, messages, params, seed):
@@ -169,6 +227,10 @@ class HFDiffusion(_HF):
         hook = (chunked_top_p_hook(self.mask_id, t, top_p) if top_p is not None and top_p < 1
                 else lambda step, x, logits: logits)
         extra = {"eos_penalty": params["eos_penalty"]} if params.get("eos_penalty") else {}
+        logger = CommitLogger(self.mask_id, ids.shape[1], t) if params.get("log_commits") else None
+        if logger:
+            extra["generation_tokens_hook_func"] = logger
+            hook = logger.wrap_logits_hook(hook)
         t0 = time.monotonic()
         with torch.no_grad():
             res = self.model.diffusion_generate(ids, attention_mask=mask, max_new_tokens=n,
@@ -181,5 +243,7 @@ class HFDiffusion(_HF):
         raw = self.tok.decode(res.sequences[0, ids.shape[1]:].tolist(), skip_special_tokens=False)
         truncated = not any(s in raw for s in STOPS)  # canvas filled without an end token
         text = _cut(raw)
-        return Generation(text, ids.shape[1], self._count(text), truncated, round(dt, 1),
-                          {"gpu": torch.cuda.get_device_name(0)})
+        ex = {"gpu": torch.cuda.get_device_name(0)}
+        if logger:
+            ex["commits"] = logger.result(0)
+        return Generation(text, ids.shape[1], self._count(text), truncated, round(dt, 1), ex)

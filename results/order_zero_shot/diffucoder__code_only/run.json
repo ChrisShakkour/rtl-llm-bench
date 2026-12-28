@@ -1,0 +1,31 @@
+{
+  "experiment": "order_zero_shot",
+  "run": "diffucoder__code_only",
+  "model": "diffucoder",
+  "model_spec": {
+    "backend": "hf_diffusion",
+    "repo": "apple/DiffuCoder-7B-cpGRPO",
+    "revision": "98bc42bfd871eeec92fd0a8439ab34f75b405204"
+  },
+  "backend": "hf_diffusion",
+  "flow": "oneshot",
+  "prompt": "code_only",
+  "prompt_sha256": "a2829f3bce74d5b8",
+  "dataset": {
+    "name": "verilog_eval"
+  },
+  "params": {
+    "max_new_tokens": 256,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0,
+    "log_commits": true
+  },
+  "swept": {},
+  "samples": 1,
+  "seed": 0,
+  "created": "2026-12-28 22:47:01",
+  "git_commit": "cf7030537460646a35e1b2263a0979fbb621be1e"
+}

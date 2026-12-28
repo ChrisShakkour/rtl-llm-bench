@@ -26,6 +26,8 @@ from pathlib import Path
 from rtlbench.validate.proc import run
 
 LATCH_RE = re.compile(r"Latch inferred for signal `\\?[^.']*\.\\?([^']+)'")
+LATCH_LINE_RE = re.compile(r"Latch inferred for signal `\\?[^.']*\.\\?([^']+)' from (?:\w+ )?process `[^$']*\$[^:']*:(\d+)")
+CHECK_SECTION_RE = re.compile(r"Executing CHECK pass.*?\n(.*?)Found and reported", re.DOTALL)
 CHECK_RE = re.compile(r"Found and reported (\d+) problems")
 CELLS_RE = re.compile(r"^\s+(\d+)\s+cells\s*$|Number of cells:\s+(\d+)", re.MULTILINE)
 ERROR_RE = re.compile(r"^(?:ERROR|.*?: ERROR): (.*)$", re.MULTILINE)
@@ -63,7 +65,8 @@ def check(sources: list[Path], top: str, cwd: Path, timeout: float = 30) -> dict
     log = (cwd / "synth.log").read_text(errors="replace") if (cwd / "synth.log").exists() else out
     res = {"synth_ok": False, "status": "yosys_error", "latches": sorted(set(LATCH_RE.findall(log))),
            "latch_cells": None, "check_problems": None, "cells": None, "error": None, "ports": None,
-           "undriven": None}
+           "undriven": None, "latch_lines": {sig: int(n) for sig, n in LATCH_LINE_RE.findall(log)},
+           "check_messages": []}
     if rc is None:
         res["status"] = "timeout"
     elif rc != 0 or not (cwd / "net.json").exists():
@@ -73,6 +76,9 @@ def check(sources: list[Path], top: str, cwd: Path, timeout: float = 30) -> dict
         lc = (cwd / "latch_count.txt").read_text() if (cwd / "latch_count.txt").exists() else ""
         res["latch_cells"] = int(m[1]) if (m := re.search(r"(\d+) objects", lc)) else 0
         res["check_problems"] = int(m[1]) if (m := CHECK_RE.search(log)) else None
+        if m := CHECK_SECTION_RE.search(log):  # one entry per "Warning: ..." block of the check pass
+            res["check_messages"] = [b.strip()[:500] for b in re.split(r"\n(?=Warning: )", m[1])
+                                     if b.strip().startswith("Warning:")]
         cells = [int(a or b) for a, b in CELLS_RE.findall(log)]
         res["cells"] = cells[-1] if cells else None
         mod = json.loads((cwd / "net.json").read_text())["modules"].get(top)

@@ -84,7 +84,51 @@ stricter than the testbenches. Known limit: Yosys's own Verilog frontend misses 
 (e.g. `return` in a function); such a design gets `yosys_error`, fails the gate and gets R = 0 (1 of ~600 compiled
 samples in four runs).
 
-Tests for the EDA layer (TC-01 timeouts, TC-02 latch detection, TC-03 port gate; about 10 s):
+### Diagnostics for repair
+
+`rtlbench/validate/diagnostics.py` turns Icarus errors, Verilator lint (`--lint-only -Wall -Wno-DECLFILENAME
+-Wno-UNUSEDSIGNAL`) and the Yosys check (latches with the line of their always block, logic loops) into one list of
+(tool, kind, line, signals, message) in repair priority order, the seed signals S of the first one, and a compact
+message of at most 128 tokens. Benchmark testbenches are never used. A bare Icarus `syntax error` is moved to the
+previous line of code when that line has no terminator (a missing `;` is noticed one line late).
+
+```bash
+python -m rtlbench diagnose design.sv            # compact message + seed signals; --json for everything
+```
+
+TC-04 injects 50 errors of known line and signal into verilog-eval references that are clean under all three tools
+(missing `;`, undeclared name, reg turned into a wire, duplicate declaration, blocking `=` in a clocked block,
+removed `default` that makes a latch): the first diagnostic names the line and a signal for 50/50, and every compact
+message is at most 128 DiffuCoder tokens.
+
+### Decoding-order logging (diffusion)
+
+`log_commits: true` (hf_diffusion) records the step at which every canvas token was committed and the entropy of its
+distribution at that step (`<sample>/commits.json`; logging only reads the canvas, generation is unchanged).
+`scripts/order_metrics.py runs/<exp>` verifies every log (TC-16: each position committed once, nothing rewritten,
+the tokens decode to the saved reply) and computes DiffuCoder's local/global AR-ness@1 (whole canvas and reply only)
+and the Decision Deferral Index: the mean commit percentile of decision tokens (`posedge`/`negedge`, nonblocking
+`<=`, `default`, sensitivity lists, case selectors, reset conditions), next to the same mean for left-to-right order.
+DOA (dataflow order agreement) needs the dataflow graph and comes later.
+
+Zero-shot, 256-token canvas, one token per step, T=0.1, top-p 0.95 (`configs/experiments/order_zero_shot.yaml`,
+`results/order_zero_shot/*/order.json`; 2026-12-28). All 312 logs pass TC-16 and every reply is byte-identical to the
+canvas_sweep run without logging. Entropy is the model's raw entropy (temperature 1, before top-p) at the commit step.
+
+| Model | Pass | local AR | global AR | global AR, reply only | DDI | DDI left-to-right | entropy, reply | entropy, decision tokens |
+|---|---|---|---|---|---|---|---|---|
+| DiffuCoder-7B-Instruct | 26 | 0.93 | 0.96 | 0.94 | 0.525 | 0.525 | 0.44 | 0.58 |
+| DiffuCoder-7B-cpGRPO | 40 | 0.98 | 0.99 | 0.98 | 0.494 | 0.494 | 0.12 | 0.25 |
+
+- At these settings DiffuCoder decodes almost left to right (cpGRPO commits the leftmost masked token 99% of the
+  time), so decision tokens are committed exactly where left-to-right order would put them (DDI = its left-to-right
+  value, also per kind).
+- The model is about twice as uncertain on decision tokens (posedge/negedge, `<=`, `default`, sensitivity lists,
+  case selectors, resets) as on the rest of the reply, yet commits them in position order: the room a
+  dependency-guided schedule (H3) would use.
+
+Tests for the EDA and logging layers (TC-01 timeouts, TC-02 latch detection, TC-03 port gate, TC-04 diagnostics,
+TC-16 commit logging; about 20 s):
 
 ```bash
 source env.sh && python -m pytest -q tests

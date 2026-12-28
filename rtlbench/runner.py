@@ -139,6 +139,8 @@ def run_worker(exp: Experiment, models: list[str] | None = None, run_glob: str |
                 seed = exp.seed + i + SEED_STRIDE * k
                 text, meta = flow(p, prompts[r.prompt].messages(p), backend, r.params, seed)
                 meta |= {"problem": p.id, "sample": k, "seed": seed, "worker": worker}
+                if commits := meta.get("extra", {}).pop("commits", None):  # log_commits: kept out of gen.json
+                    (out / "commits.json").write_text(json.dumps(commits))
                 (out / "gen.json").write_text(json.dumps(meta, indent=2))
                 (out / "response.txt").write_text(text)
                 (out / "claim").unlink(missing_ok=True)

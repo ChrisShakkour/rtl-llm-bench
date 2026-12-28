@@ -4,6 +4,7 @@
     python -m rtlbench score  runs/<experiment> [...] [--force] [--jobs 8]
     python -m rtlbench report runs/<experiment> [...] [--overlap] [--grid] [--out FILE]
     python -m rtlbench prompt <prompt> [--problem Prob001_zero]     # show a rendered prompt
+    python -m rtlbench diagnose design.sv [--top TopModule] [--json]  # EDA diagnostics + compact repair message
 """
 
 import argparse
@@ -37,6 +38,11 @@ def main():
     p.add_argument("--problem", default="Prob001_zero")
     p.add_argument("--dataset", default="verilog_eval")
 
+    d = sub.add_parser("diagnose", help="EDA diagnostics (Icarus, Verilator, Yosys) of a design, no testbench")
+    d.add_argument("design", type=Path)
+    d.add_argument("--top", default="TopModule")
+    d.add_argument("--json", action="store_true", help="print every diagnostic as JSON")
+
     a = ap.parse_args()
     if a.cmd == "run":
         from rtlbench.experiment import load_experiment
@@ -54,6 +60,18 @@ def main():
         prob = next(x for x in load_dataset(a.dataset) if x.id == a.problem)
         for m in Prompt(a.prompt).messages(prob):
             print(f"--- {m['role']} ---\n{m['content']}")
+    elif a.cmd == "diagnose":
+        import json
+        import tempfile
+        from rtlbench.validate import diagnostics as dg
+        code = a.design.read_text()
+        with tempfile.TemporaryDirectory(prefix="rtlbench-diag-") as tmp:
+            diags = dg.diagnose_design(code, Path(tmp), a.top)
+        if a.json:
+            print(json.dumps([x.to_dict() for x in diags], indent=2))
+        else:
+            print(dg.compact(diags, code) or "no diagnostics")
+            print(f"seed signals: {dg.seed_signals(diags)}")
 
 
 if __name__ == "__main__":

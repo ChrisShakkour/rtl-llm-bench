@@ -1,0 +1,3528 @@
+{
+  "run": "diffucoder-instruct__code_only",
+  "verified": 156,
+  "failed_verification": [],
+  "summary": {
+    "all": {
+      "n": 156,
+      "local_ar": 0.9308,
+      "global_ar": 0.9559,
+      "local_ar_reply": 0.8947,
+      "global_ar_reply": 0.9393,
+      "ddi": 0.5253,
+      "ddi_ltr": 0.5253,
+      "mean_entropy_reply": 0.4386,
+      "mean_entropy_decision": 0.5809
+    },
+    "pass": {
+      "n": 26,
+      "local_ar": 0.9516,
+      "global_ar": 0.9507,
+      "local_ar_reply": 0.8435,
+      "global_ar_reply": 0.9043,
+      "ddi": 0.5323,
+      "ddi_ltr": 0.5329,
+      "mean_entropy_reply": 0.5136,
+      "mean_entropy_decision": 0.6206
+    },
+    "fail": {
+      "n": 130,
+      "local_ar": 0.9267,
+      "global_ar": 0.9569,
+      "local_ar_reply": 0.9049,
+      "global_ar_reply": 0.9463,
+      "ddi": 0.5247,
+      "ddi_ltr": 0.5247,
+      "mean_entropy_reply": 0.4236,
+      "mean_entropy_decision": 0.5773
+    },
+    "ddi_by_kind": {
+      "case_selector": {
+        "ddi": 0.4713,
+        "ltr": 0.4716
+      },
+      "default": {
+        "ddi": 0.8777,
+        "ltr": 0.8777
+      },
+      "edge": {
+        "ddi": 0.4865,
+        "ltr": 0.4869
+      },
+      "nonblocking": {
+        "ddi": 0.6995,
+        "ltr": 0.6993
+      },
+      "reset": {
+        "ddi": 0.5003,
+        "ltr": 0.5003
+      },
+      "sensitivity": {
+        "ddi": 0.4716,
+        "ltr": 0.4717
+      }
+    }
+  },
+  "samples": [
+    {
+      "problem": "Prob001_zero",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 47,
+      "local_ar": 0.9804,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.8913,
+      "global_ar_reply": 0.9574,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.7849,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob002_m2014_q4i",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 26,
+      "local_ar": 0.9608,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.6,
+      "global_ar_reply": 0.8077,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.8874,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob003_step_one",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 23,
+      "local_ar": 0.949,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.4091,
+      "global_ar_reply": 0.7391,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.768,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob004_vector2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 163,
+      "local_ar": 0.8745,
+      "global_ar": 0.9492,
+      "local_ar_reply": 0.8704,
+      "global_ar_reply": 0.9509,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.6506,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob005_notgate",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 56,
+      "local_ar": 0.9804,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9091,
+      "global_ar_reply": 0.9643,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5889,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob006_vectorr",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 55,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.8889,
+      "global_ar_reply": 0.9636,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.57,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob007_wire",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 43,
+      "local_ar": 0.9686,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.8095,
+      "global_ar_reply": 0.907,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.7294,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob008_m2014_q4h",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 41,
+      "local_ar": 0.9569,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.725,
+      "global_ar_reply": 0.9024,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5651,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob009_popcount3",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 153,
+      "local_ar": 0.9098,
+      "global_ar": 0.9648,
+      "local_ar_reply": 0.8487,
+      "global_ar_reply": 0.9412,
+      "ddi": 0.4539,
+      "ddi_ltr": 0.4539,
+      "decision_tokens": 3,
+      "by_kind": {
+        "sensitivity": 0.4539
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.4539
+      },
+      "mean_entropy_reply": 0.7156,
+      "mean_entropy_decision": 0.8315
+    },
+    {
+      "problem": "Prob010_mt2015_q4a",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 38,
+      "local_ar": 0.9725,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.8108,
+      "global_ar_reply": 0.9211,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4218,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob011_norgate",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 55,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.8889,
+      "global_ar_reply": 0.9636,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5426,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob012_xnorgate",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 66,
+      "local_ar": 0.9804,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.9231,
+      "global_ar_reply": 0.9394,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5682,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob013_m2014_q4e",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 104,
+      "local_ar": 0.9294,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.8544,
+      "global_ar_reply": 0.9327,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.6956,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob014_andgate",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 59,
+      "local_ar": 0.9529,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.7931,
+      "global_ar_reply": 0.9322,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5772,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob015_vector1",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 112,
+      "local_ar": 0.9765,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9459,
+      "global_ar_reply": 0.9286,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3712,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob016_m2014_q4j",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9059,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9059,
+      "global_ar_reply": 0.9688,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4154,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob017_mux2to1v",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 83,
+      "local_ar": 0.9882,
+      "global_ar": 0.9961,
+      "local_ar_reply": 0.9634,
+      "global_ar_reply": 0.988,
+      "ddi": 0.561,
+      "ddi_ltr": 0.561,
+      "decision_tokens": 1,
+      "by_kind": {
+        "sensitivity": 0.561
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.561
+      },
+      "mean_entropy_reply": 0.3484,
+      "mean_entropy_decision": 2.103
+    },
+    {
+      "problem": "Prob018_mux256to1",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9569,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9569,
+      "global_ar_reply": 0.9766,
+      "ddi": 0.2059,
+      "ddi_ltr": 0.2059,
+      "decision_tokens": 4,
+      "by_kind": {
+        "case_selector": 0.2118,
+        "sensitivity": 0.1882
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.2118,
+        "sensitivity": 0.1882
+      },
+      "mean_entropy_reply": 0.2207,
+      "mean_entropy_decision": 0.6501
+    },
+    {
+      "problem": "Prob019_m2014_q4f",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 137,
+      "local_ar": 0.8235,
+      "global_ar": 0.9258,
+      "local_ar_reply": 0.6691,
+      "global_ar_reply": 0.8613,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.9489,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob020_mt2015_eq2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 63,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.8548,
+      "global_ar_reply": 0.9524,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.6037,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob021_mux256to1v",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 159,
+      "local_ar": 0.8941,
+      "global_ar": 0.9648,
+      "local_ar_reply": 0.8481,
+      "global_ar_reply": 0.9497,
+      "ddi": 0.8987,
+      "ddi_ltr": 0.8987,
+      "decision_tokens": 1,
+      "by_kind": {
+        "sensitivity": 0.8987
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.8987
+      },
+      "mean_entropy_reply": 0.6025,
+      "mean_entropy_decision": 1.5264
+    },
+    {
+      "problem": "Prob022_mux2to1",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 56,
+      "local_ar": 0.9412,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.7273,
+      "global_ar_reply": 0.875,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5387,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob023_vector100r",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 83,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.8902,
+      "global_ar_reply": 0.9639,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4822,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob024_hadd",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.898,
+      "global_ar": 0.957,
+      "local_ar_reply": 0.898,
+      "global_ar_reply": 0.957,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3812,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob025_reduction",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 117,
+      "local_ar": 0.9569,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.9052,
+      "global_ar_reply": 0.9658,
+      "ddi": 0.5517,
+      "ddi_ltr": 0.5517,
+      "decision_tokens": 3,
+      "by_kind": {
+        "sensitivity": 0.5517
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.5517
+      },
+      "mean_entropy_reply": 0.5402,
+      "mean_entropy_decision": 0.8631
+    },
+    {
+      "problem": "Prob026_alwaysblock1",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 86,
+      "local_ar": 0.9686,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9059,
+      "global_ar_reply": 0.9651,
+      "ddi": 0.7647,
+      "ddi_ltr": 0.7647,
+      "decision_tokens": 5,
+      "by_kind": {
+        "sensitivity": 0.7647
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.7647
+      },
+      "mean_entropy_reply": 0.3514,
+      "mean_entropy_decision": 0.5516
+    },
+    {
+      "problem": "Prob027_fadd",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 77,
+      "local_ar": 0.9412,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.8421,
+      "global_ar_reply": 0.9351,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.6349,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob028_m2014_q4a",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 74,
+      "local_ar": 0.9451,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.8082,
+      "global_ar_reply": 0.9324,
+      "ddi": 0.6791,
+      "ddi_ltr": 0.6791,
+      "decision_tokens": 7,
+      "by_kind": {
+        "nonblocking": 0.8493,
+        "sensitivity": 0.6507
+      },
+      "by_kind_ltr": {
+        "nonblocking": 0.8493,
+        "sensitivity": 0.6507
+      },
+      "mean_entropy_reply": 0.6209,
+      "mean_entropy_decision": 1.217
+    },
+    {
+      "problem": "Prob029_m2014_q4g",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 106,
+      "local_ar": 0.9216,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.8095,
+      "global_ar_reply": 0.934,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5608,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob030_popcount255",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 137,
+      "local_ar": 0.9451,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.9191,
+      "global_ar_reply": 0.9708,
+      "ddi": 0.4706,
+      "ddi_ltr": 0.4706,
+      "decision_tokens": 3,
+      "by_kind": {
+        "sensitivity": 0.4706
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.4706
+      },
+      "mean_entropy_reply": 0.5117,
+      "mean_entropy_decision": 1.1896
+    },
+    {
+      "problem": "Prob031_dff",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 76,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.92,
+      "global_ar_reply": 0.9737,
+      "ddi": 0.8156,
+      "ddi_ltr": 0.8156,
+      "decision_tokens": 6,
+      "by_kind": {
+        "edge": 0.7933,
+        "nonblocking": 0.8933,
+        "sensitivity": 0.8
+      },
+      "by_kind_ltr": {
+        "edge": 0.7933,
+        "nonblocking": 0.8933,
+        "sensitivity": 0.8
+      },
+      "mean_entropy_reply": 0.6556,
+      "mean_entropy_decision": 0.3055
+    },
+    {
+      "problem": "Prob032_vector0",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 119,
+      "local_ar": 0.9882,
+      "global_ar": 0.9961,
+      "local_ar_reply": 0.9746,
+      "global_ar_reply": 0.9916,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3356,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob033_ece241_2014_q1c",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8902,
+      "global_ar": 0.9453,
+      "local_ar_reply": 0.8902,
+      "global_ar_reply": 0.9453,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.7255,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob034_dff8",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 249,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9758,
+      "global_ar_reply": 0.992,
+      "ddi": 0.9442,
+      "ddi_ltr": 0.9442,
+      "decision_tokens": 6,
+      "by_kind": {
+        "edge": 0.9375,
+        "nonblocking": 0.9677,
+        "sensitivity": 0.9395
+      },
+      "by_kind_ltr": {
+        "edge": 0.9375,
+        "nonblocking": 0.9677,
+        "sensitivity": 0.9395
+      },
+      "mean_entropy_reply": 0.3075,
+      "mean_entropy_decision": 0.2531
+    },
+    {
+      "problem": "Prob035_count1to10",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 138,
+      "local_ar": 0.9647,
+      "global_ar": 0.8945,
+      "local_ar_reply": 0.9343,
+      "global_ar_reply": 0.8043,
+      "ddi": 0.3762,
+      "ddi_ltr": 0.3768,
+      "decision_tokens": 13,
+      "by_kind": {
+        "edge": 0.2883,
+        "nonblocking": 0.6326,
+        "reset": 0.365,
+        "sensitivity": 0.292
+      },
+      "by_kind_ltr": {
+        "edge": 0.2883,
+        "nonblocking": 0.635,
+        "reset": 0.365,
+        "sensitivity": 0.292
+      },
+      "mean_entropy_reply": 0.3817,
+      "mean_entropy_decision": 0.222
+    },
+    {
+      "problem": "Prob036_ringer",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 108,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9439,
+      "global_ar_reply": 0.9815,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5483,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob037_review2015_count1k",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 107,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9434,
+      "global_ar_reply": 0.9813,
+      "ddi": 0.4376,
+      "ddi_ltr": 0.4376,
+      "decision_tokens": 13,
+      "by_kind": {
+        "edge": 0.3538,
+        "nonblocking": 0.6698,
+        "reset": 0.4528,
+        "sensitivity": 0.3585
+      },
+      "by_kind_ltr": {
+        "edge": 0.3538,
+        "nonblocking": 0.6698,
+        "reset": 0.4528,
+        "sensitivity": 0.3585
+      },
+      "mean_entropy_reply": 0.333,
+      "mean_entropy_decision": 0.2322
+    },
+    {
+      "problem": "Prob038_count15",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 88,
+      "local_ar": 0.9412,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.8276,
+      "global_ar_reply": 0.9432,
+      "ddi": 0.4693,
+      "ddi_ltr": 0.4693,
+      "decision_tokens": 12,
+      "by_kind": {
+        "edge": 0.408,
+        "nonblocking": 0.6897,
+        "reset": 0.5287,
+        "sensitivity": 0.4138
+      },
+      "by_kind_ltr": {
+        "edge": 0.408,
+        "nonblocking": 0.6897,
+        "reset": 0.5287,
+        "sensitivity": 0.4138
+      },
+      "mean_entropy_reply": 0.4101,
+      "mean_entropy_decision": 0.4603
+    },
+    {
+      "problem": "Prob039_always_if",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 119,
+      "local_ar": 0.9882,
+      "global_ar": 0.9961,
+      "local_ar_reply": 0.9746,
+      "global_ar_reply": 0.9916,
+      "ddi": 0.6356,
+      "ddi_ltr": 0.6356,
+      "decision_tokens": 1,
+      "by_kind": {
+        "sensitivity": 0.6356
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.6356
+      },
+      "mean_entropy_reply": 0.2729,
+      "mean_entropy_decision": 1.826
+    },
+    {
+      "problem": "Prob040_count10",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 115,
+      "local_ar": 0.9529,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.8947,
+      "global_ar_reply": 0.9652,
+      "ddi": 0.4386,
+      "ddi_ltr": 0.4386,
+      "decision_tokens": 13,
+      "by_kind": {
+        "edge": 0.3465,
+        "nonblocking": 0.7018,
+        "reset": 0.4386,
+        "sensitivity": 0.3509
+      },
+      "by_kind_ltr": {
+        "edge": 0.3465,
+        "nonblocking": 0.7018,
+        "reset": 0.4386,
+        "sensitivity": 0.3509
+      },
+      "mean_entropy_reply": 0.3372,
+      "mean_entropy_decision": 0.219
+    },
+    {
+      "problem": "Prob041_dff8r",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9333,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9333,
+      "global_ar_reply": 0.9688,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3736,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob042_vector4",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 67,
+      "local_ar": 0.9176,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.7273,
+      "global_ar_reply": 0.9104,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5011,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob043_vector5",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9765,
+      "global_ar_reply": 0.9922,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.1352,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob044_vectorgates",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 127,
+      "local_ar": 1.0,
+      "global_ar": 1.0,
+      "local_ar_reply": 1.0,
+      "global_ar_reply": 1.0,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.2773,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob045_edgedetect2",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 170,
+      "local_ar": 0.8784,
+      "global_ar": 0.957,
+      "local_ar_reply": 0.8343,
+      "global_ar_reply": 0.9412,
+      "ddi": 0.4528,
+      "ddi_ltr": 0.4528,
+      "decision_tokens": 17,
+      "by_kind": {
+        "edge": 0.4527,
+        "nonblocking": 0.4467,
+        "sensitivity": 0.4536
+      },
+      "by_kind_ltr": {
+        "edge": 0.4507,
+        "nonblocking": 0.4467,
+        "sensitivity": 0.4536
+      },
+      "mean_entropy_reply": 0.509,
+      "mean_entropy_decision": 0.5902
+    },
+    {
+      "problem": "Prob046_dff8p",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8745,
+      "global_ar": 0.8867,
+      "local_ar_reply": 0.8745,
+      "global_ar_reply": 0.8867,
+      "ddi": 0.5255,
+      "ddi_ltr": 0.5255,
+      "decision_tokens": 10,
+      "by_kind": {
+        "edge": 0.5196,
+        "reset": 0.5608,
+        "sensitivity": 0.5216
+      },
+      "by_kind_ltr": {
+        "edge": 0.5196,
+        "reset": 0.5608,
+        "sensitivity": 0.5216
+      },
+      "mean_entropy_reply": 0.6261,
+      "mean_entropy_decision": 0.4829
+    },
+    {
+      "problem": "Prob047_dff8ar",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8471,
+      "global_ar": 0.9453,
+      "local_ar_reply": 0.8471,
+      "global_ar_reply": 0.9453,
+      "ddi": 0.9072,
+      "ddi_ltr": 0.9072,
+      "decision_tokens": 12,
+      "by_kind": {
+        "edge": 0.8961,
+        "reset": 0.9431,
+        "sensitivity": 0.9
+      },
+      "by_kind_ltr": {
+        "edge": 0.8961,
+        "reset": 0.9431,
+        "sensitivity": 0.9
+      },
+      "mean_entropy_reply": 0.721,
+      "mean_entropy_decision": 0.2649
+    },
+    {
+      "problem": "Prob048_m2014_q4c",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 104,
+      "local_ar": 0.9882,
+      "global_ar": 0.9961,
+      "local_ar_reply": 0.9709,
+      "global_ar_reply": 0.9904,
+      "ddi": 0.5746,
+      "ddi_ltr": 0.5746,
+      "decision_tokens": 11,
+      "by_kind": {
+        "edge": 0.5291,
+        "nonblocking": 0.7573,
+        "sensitivity": 0.534
+      },
+      "by_kind_ltr": {
+        "edge": 0.5291,
+        "nonblocking": 0.7573,
+        "sensitivity": 0.534
+      },
+      "mean_entropy_reply": 0.4312,
+      "mean_entropy_decision": 0.359
+    },
+    {
+      "problem": "Prob049_m2014_q4b",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 86,
+      "local_ar": 0.9569,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.8706,
+      "global_ar_reply": 0.9535,
+      "ddi": 0.4877,
+      "ddi_ltr": 0.4866,
+      "decision_tokens": 11,
+      "by_kind": {
+        "edge": 0.4294,
+        "nonblocking": 0.7176,
+        "sensitivity": 0.4366
+      },
+      "by_kind_ltr": {
+        "edge": 0.4294,
+        "nonblocking": 0.7176,
+        "sensitivity": 0.4353
+      },
+      "mean_entropy_reply": 0.4434,
+      "mean_entropy_decision": 0.3361
+    },
+    {
+      "problem": "Prob050_kmap1",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9333,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9333,
+      "global_ar_reply": 0.9766,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4257,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob051_gates4",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 121,
+      "local_ar": 0.9529,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.925,
+      "global_ar_reply": 0.9752,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.2274,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob052_gates100",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 130,
+      "local_ar": 0.9451,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.8915,
+      "global_ar_reply": 0.9615,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4597,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob053_m2014_q4d",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 193,
+      "local_ar": 0.8863,
+      "global_ar": 0.9609,
+      "local_ar_reply": 0.8646,
+      "global_ar_reply": 0.9534,
+      "ddi": 0.8819,
+      "ddi_ltr": 0.8819,
+      "decision_tokens": 6,
+      "by_kind": {
+        "edge": 0.8724,
+        "nonblocking": 0.9167,
+        "sensitivity": 0.875
+      },
+      "by_kind_ltr": {
+        "edge": 0.8724,
+        "nonblocking": 0.9167,
+        "sensitivity": 0.875
+      },
+      "mean_entropy_reply": 0.6034,
+      "mean_entropy_decision": 0.3061
+    },
+    {
+      "problem": "Prob054_edgedetect",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 100,
+      "local_ar": 0.9451,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.8586,
+      "global_ar_reply": 0.93,
+      "ddi": 0.6894,
+      "ddi_ltr": 0.6902,
+      "decision_tokens": 12,
+      "by_kind": {
+        "edge": 0.6768,
+        "nonblocking": 0.7576,
+        "sensitivity": 0.6758
+      },
+      "by_kind_ltr": {
+        "edge": 0.6717,
+        "nonblocking": 0.7576,
+        "sensitivity": 0.6768
+      },
+      "mean_entropy_reply": 0.6077,
+      "mean_entropy_decision": 0.4824
+    },
+    {
+      "problem": "Prob055_conditional",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 153,
+      "local_ar": 0.9686,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9474,
+      "global_ar_reply": 0.9804,
+      "ddi": 0.625,
+      "ddi_ltr": 0.625,
+      "decision_tokens": 9,
+      "by_kind": {
+        "sensitivity": 0.625
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.625
+      },
+      "mean_entropy_reply": 0.3559,
+      "mean_entropy_decision": 0.2583
+    },
+    {
+      "problem": "Prob056_ece241_2013_q7",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 146,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9586,
+      "global_ar_reply": 0.9863,
+      "ddi": 0.4146,
+      "ddi_ltr": 0.4146,
+      "decision_tokens": 9,
+      "by_kind": {
+        "edge": 0.2379,
+        "nonblocking": 0.631,
+        "sensitivity": 0.2414
+      },
+      "by_kind_ltr": {
+        "edge": 0.2379,
+        "nonblocking": 0.631,
+        "sensitivity": 0.2414
+      },
+      "mean_entropy_reply": 0.2511,
+      "mean_entropy_decision": 0.5138
+    },
+    {
+      "problem": "Prob057_kmap2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9294,
+      "global_ar": 0.9414,
+      "local_ar_reply": 0.9294,
+      "global_ar_reply": 0.9414,
+      "ddi": 0.1569,
+      "ddi_ltr": 0.1529,
+      "decision_tokens": 1,
+      "by_kind": {
+        "sensitivity": 0.1569
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.1529
+      },
+      "mean_entropy_reply": 0.2209,
+      "mean_entropy_decision": 2.0868
+    },
+    {
+      "problem": "Prob058_alwaysblock2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 129,
+      "local_ar": 0.9804,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9609,
+      "global_ar_reply": 0.9845,
+      "ddi": 0.7294,
+      "ddi_ltr": 0.7294,
+      "decision_tokens": 11,
+      "by_kind": {
+        "edge": 0.832,
+        "nonblocking": 0.9141,
+        "sensitivity": 0.7109
+      },
+      "by_kind_ltr": {
+        "edge": 0.832,
+        "nonblocking": 0.9141,
+        "sensitivity": 0.7109
+      },
+      "mean_entropy_reply": 0.3228,
+      "mean_entropy_decision": 0.5005
+    },
+    {
+      "problem": "Prob059_wire4",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 64,
+      "local_ar": 0.9686,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.873,
+      "global_ar_reply": 0.9531,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.2594,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob060_m2014_q4k",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9333,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9333,
+      "global_ar_reply": 0.9766,
+      "ddi": 0.6529,
+      "ddi_ltr": 0.6529,
+      "decision_tokens": 23,
+      "by_kind": {
+        "edge": 0.6935,
+        "nonblocking": 0.724,
+        "reset": 0.5882,
+        "sensitivity": 0.5471
+      },
+      "by_kind_ltr": {
+        "edge": 0.6935,
+        "nonblocking": 0.724,
+        "reset": 0.5882,
+        "sensitivity": 0.5471
+      },
+      "mean_entropy_reply": 0.3894,
+      "mean_entropy_decision": 0.225
+    },
+    {
+      "problem": "Prob061_2014_q4a",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 103,
+      "local_ar": 0.9216,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.8039,
+      "global_ar_reply": 0.9223,
+      "ddi": 0.5378,
+      "ddi_ltr": 0.5378,
+      "decision_tokens": 7,
+      "by_kind": {
+        "edge": 0.4559,
+        "nonblocking": 0.7304,
+        "sensitivity": 0.4608
+      },
+      "by_kind_ltr": {
+        "edge": 0.4559,
+        "nonblocking": 0.7304,
+        "sensitivity": 0.4608
+      },
+      "mean_entropy_reply": 0.4227,
+      "mean_entropy_decision": 0.3555
+    },
+    {
+      "problem": "Prob062_bugs_mux2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 182,
+      "local_ar": 0.8392,
+      "global_ar": 0.9414,
+      "local_ar_reply": 0.7735,
+      "global_ar_reply": 0.9176,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.8007,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob063_review2015_shiftcount",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 126,
+      "local_ar": 0.9255,
+      "global_ar": 0.9453,
+      "local_ar_reply": 0.848,
+      "global_ar_reply": 0.8889,
+      "ddi": 0.614,
+      "ddi_ltr": 0.616,
+      "decision_tokens": 8,
+      "by_kind": {
+        "edge": 0.488,
+        "nonblocking": 0.8027,
+        "sensitivity": 0.5008
+      },
+      "by_kind_ltr": {
+        "edge": 0.5,
+        "nonblocking": 0.8027,
+        "sensitivity": 0.504
+      },
+      "mean_entropy_reply": 0.4179,
+      "mean_entropy_decision": 0.8123
+    },
+    {
+      "problem": "Prob064_vector3",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 196,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9692,
+      "global_ar_reply": 0.9898,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.2455,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob065_7420",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 233,
+      "local_ar": 0.9294,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.9224,
+      "global_ar_reply": 0.97,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3761,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob066_edgecapture",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 144,
+      "local_ar": 0.9569,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9231,
+      "global_ar_reply": 0.9583,
+      "ddi": 0.539,
+      "ddi_ltr": 0.5375,
+      "decision_tokens": 14,
+      "by_kind": {
+        "edge": 0.458,
+        "nonblocking": 0.715,
+        "reset": 0.5315,
+        "sensitivity": 0.4615
+      },
+      "by_kind_ltr": {
+        "edge": 0.458,
+        "nonblocking": 0.7098,
+        "reset": 0.5315,
+        "sensitivity": 0.4615
+      },
+      "mean_entropy_reply": 0.4193,
+      "mean_entropy_decision": 0.303
+    },
+    {
+      "problem": "Prob067_countslow",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 97,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9375,
+      "global_ar_reply": 0.9794,
+      "ddi": 0.4714,
+      "ddi_ltr": 0.4714,
+      "decision_tokens": 12,
+      "by_kind": {
+        "edge": 0.4115,
+        "nonblocking": 0.6927,
+        "reset": 0.5208,
+        "sensitivity": 0.4167
+      },
+      "by_kind_ltr": {
+        "edge": 0.4115,
+        "nonblocking": 0.6927,
+        "reset": 0.5208,
+        "sensitivity": 0.4167
+      },
+      "mean_entropy_reply": 0.3732,
+      "mean_entropy_decision": 0.3058
+    },
+    {
+      "problem": "Prob068_countbcd",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 185,
+      "local_ar": 0.9137,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.8967,
+      "global_ar_reply": 0.9622,
+      "ddi": 0.4438,
+      "ddi_ltr": 0.4442,
+      "decision_tokens": 15,
+      "by_kind": {
+        "edge": 0.3424,
+        "nonblocking": 0.6261,
+        "reset": 0.4022,
+        "sensitivity": 0.3472
+      },
+      "by_kind_ltr": {
+        "edge": 0.3451,
+        "nonblocking": 0.6261,
+        "reset": 0.4022,
+        "sensitivity": 0.3478
+      },
+      "mean_entropy_reply": 0.443,
+      "mean_entropy_decision": 0.4822
+    },
+    {
+      "problem": "Prob069_truthtable1",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 145,
+      "local_ar": 0.9294,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.875,
+      "global_ar_reply": 0.9586,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4593,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob070_ece241_2013_q2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9294,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9294,
+      "global_ar_reply": 0.9688,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3904,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob071_always_casez",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 120,
+      "local_ar": 0.9333,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.8739,
+      "global_ar_reply": 0.9583,
+      "ddi": 0.4454,
+      "ddi_ltr": 0.4454,
+      "decision_tokens": 1,
+      "by_kind": {
+        "sensitivity": 0.4454
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.4454
+      },
+      "mean_entropy_reply": 0.6643,
+      "mean_entropy_decision": 1.962
+    },
+    {
+      "problem": "Prob072_thermostat",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 198,
+      "local_ar": 0.9412,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.9239,
+      "global_ar_reply": 0.9747,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4709,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob073_dff16e",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 243,
+      "local_ar": 0.9294,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9256,
+      "global_ar_reply": 0.9753,
+      "ddi": 0.8347,
+      "ddi_ltr": 0.8347,
+      "decision_tokens": 15,
+      "by_kind": {
+        "edge": 0.8079,
+        "nonblocking": 0.9174,
+        "reset": 0.8554,
+        "sensitivity": 0.812
+      },
+      "by_kind_ltr": {
+        "edge": 0.8079,
+        "nonblocking": 0.9174,
+        "reset": 0.8554,
+        "sensitivity": 0.812
+      },
+      "mean_entropy_reply": 0.4914,
+      "mean_entropy_decision": 0.3652
+    },
+    {
+      "problem": "Prob074_ece241_2014_q4",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8902,
+      "global_ar": 0.9375,
+      "local_ar_reply": 0.8902,
+      "global_ar_reply": 0.9375,
+      "ddi": 0.9601,
+      "ddi_ltr": 0.9582,
+      "decision_tokens": 6,
+      "by_kind": {
+        "edge": 0.951,
+        "nonblocking": 0.9961,
+        "sensitivity": 0.9529
+      },
+      "by_kind_ltr": {
+        "edge": 0.951,
+        "nonblocking": 0.9843,
+        "sensitivity": 0.9529
+      },
+      "mean_entropy_reply": 0.6437,
+      "mean_entropy_decision": 0.2701
+    },
+    {
+      "problem": "Prob075_counter_2bc",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 149,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9392,
+      "global_ar_reply": 0.9799,
+      "ddi": 0.4291,
+      "ddi_ltr": 0.4291,
+      "decision_tokens": 16,
+      "by_kind": {
+        "edge": 0.3277,
+        "nonblocking": 0.6757,
+        "reset": 0.4088,
+        "sensitivity": 0.3345
+      },
+      "by_kind_ltr": {
+        "edge": 0.3277,
+        "nonblocking": 0.6757,
+        "reset": 0.4088,
+        "sensitivity": 0.3345
+      },
+      "mean_entropy_reply": 0.3445,
+      "mean_entropy_decision": 0.3701
+    },
+    {
+      "problem": "Prob076_always_case",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 177,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9489,
+      "global_ar_reply": 0.9831,
+      "ddi": 0.6375,
+      "ddi_ltr": 0.6375,
+      "decision_tokens": 5,
+      "by_kind": {
+        "case_selector": 0.5795,
+        "default": 0.9034,
+        "sensitivity": 0.5455
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.5795,
+        "default": 0.9034,
+        "sensitivity": 0.5455
+      },
+      "mean_entropy_reply": 0.1912,
+      "mean_entropy_decision": 0.4726
+    },
+    {
+      "problem": "Prob077_wire_decl",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 116,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9217,
+      "global_ar_reply": 0.9741,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4244,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob078_dualedge",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 201,
+      "local_ar": 0.7961,
+      "global_ar": 0.4648,
+      "local_ar_reply": 0.775,
+      "global_ar_reply": 0.3333,
+      "ddi": 0.3271,
+      "ddi_ltr": 0.3312,
+      "decision_tokens": 12,
+      "by_kind": {
+        "edge": 0.3175,
+        "nonblocking": 0.36,
+        "sensitivity": 0.3205
+      },
+      "by_kind_ltr": {
+        "edge": 0.3225,
+        "nonblocking": 0.3625,
+        "sensitivity": 0.325
+      },
+      "mean_entropy_reply": 0.7347,
+      "mean_entropy_decision": 0.4104
+    },
+    {
+      "problem": "Prob079_fsm3onehot",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 240,
+      "local_ar": 0.9451,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9414,
+      "global_ar_reply": 0.975,
+      "ddi": 0.6075,
+      "ddi_ltr": 0.6088,
+      "decision_tokens": 10,
+      "by_kind": {
+        "case_selector": 0.6192,
+        "sensitivity": 0.59
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.6213,
+        "sensitivity": 0.59
+      },
+      "mean_entropy_reply": 0.2136,
+      "mean_entropy_decision": 0.6819
+    },
+    {
+      "problem": "Prob080_timer",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 96,
+      "local_ar": 0.9765,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9684,
+      "global_ar_reply": 0.9271,
+      "ddi": 0.5098,
+      "ddi_ltr": 0.5098,
+      "decision_tokens": 7,
+      "by_kind": {
+        "edge": 0.4368,
+        "nonblocking": 0.6789,
+        "sensitivity": 0.4421
+      },
+      "by_kind_ltr": {
+        "edge": 0.4368,
+        "nonblocking": 0.6789,
+        "sensitivity": 0.4421
+      },
+      "mean_entropy_reply": 0.3244,
+      "mean_entropy_decision": 0.2873
+    },
+    {
+      "problem": "Prob081_7458",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 237,
+      "local_ar": 0.9412,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.9364,
+      "global_ar_reply": 0.9789,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3698,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob082_lfsr32",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9412,
+      "global_ar": 0.9492,
+      "local_ar_reply": 0.9412,
+      "global_ar_reply": 0.9492,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.24,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob083_mt2015_q4b",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 71,
+      "local_ar": 0.9294,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.7857,
+      "global_ar_reply": 0.9296,
+      "ddi": 0.3743,
+      "ddi_ltr": 0.3714,
+      "decision_tokens": 5,
+      "by_kind": {
+        "sensitivity": 0.3743
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.3714
+      },
+      "mean_entropy_reply": 0.7289,
+      "mean_entropy_decision": 3.5328
+    },
+    {
+      "problem": "Prob084_ece241_2013_q12",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9059,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9059,
+      "global_ar_reply": 0.9688,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.6218,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob085_shift4",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 140,
+      "local_ar": 0.9647,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9353,
+      "global_ar_reply": 0.9786,
+      "ddi": 0.5113,
+      "ddi_ltr": 0.5113,
+      "decision_tokens": 15,
+      "by_kind": {
+        "edge": 0.4424,
+        "nonblocking": 0.705,
+        "reset": 0.5288,
+        "sensitivity": 0.4496
+      },
+      "by_kind_ltr": {
+        "edge": 0.4424,
+        "nonblocking": 0.705,
+        "reset": 0.5288,
+        "sensitivity": 0.4496
+      },
+      "mean_entropy_reply": 0.3152,
+      "mean_entropy_decision": 0.3624
+    },
+    {
+      "problem": "Prob086_lfsr5",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 209,
+      "local_ar": 0.9059,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.8846,
+      "global_ar_reply": 0.9617,
+      "ddi": 0.5549,
+      "ddi_ltr": 0.5545,
+      "decision_tokens": 12,
+      "by_kind": {
+        "edge": 0.5168,
+        "nonblocking": 0.7091,
+        "reset": 0.5673,
+        "sensitivity": 0.5192
+      },
+      "by_kind_ltr": {
+        "edge": 0.5168,
+        "nonblocking": 0.7067,
+        "reset": 0.5673,
+        "sensitivity": 0.5192
+      },
+      "mean_entropy_reply": 0.6547,
+      "mean_entropy_decision": 0.3294
+    },
+    {
+      "problem": "Prob087_gates",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 140,
+      "local_ar": 0.9765,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.9568,
+      "global_ar_reply": 0.9643,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3055,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob088_ece241_2014_q5b",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9176,
+      "global_ar": 0.9375,
+      "local_ar_reply": 0.9176,
+      "global_ar_reply": 0.9375,
+      "ddi": 0.4131,
+      "ddi_ltr": 0.4131,
+      "decision_tokens": 18,
+      "by_kind": {
+        "case_selector": 0.5569,
+        "edge": 0.351,
+        "nonblocking": 0.4431,
+        "reset": 0.398,
+        "sensitivity": 0.3711
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.5569,
+        "edge": 0.351,
+        "nonblocking": 0.4431,
+        "reset": 0.398,
+        "sensitivity": 0.3711
+      },
+      "mean_entropy_reply": 0.4036,
+      "mean_entropy_decision": 0.4032
+    },
+    {
+      "problem": "Prob089_ece241_2014_q5a",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8824,
+      "global_ar": 0.9453,
+      "local_ar_reply": 0.8824,
+      "global_ar_reply": 0.9453,
+      "ddi": 0.6365,
+      "ddi_ltr": 0.6365,
+      "decision_tokens": 36,
+      "by_kind": {
+        "edge": 0.5438,
+        "nonblocking": 0.71,
+        "reset": 0.6569,
+        "sensitivity": 0.5477
+      },
+      "by_kind_ltr": {
+        "edge": 0.5444,
+        "nonblocking": 0.71,
+        "reset": 0.6569,
+        "sensitivity": 0.5477
+      },
+      "mean_entropy_reply": 0.5463,
+      "mean_entropy_decision": 0.3422
+    },
+    {
+      "problem": "Prob090_circuit1",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 132,
+      "local_ar": 0.9216,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.8473,
+      "global_ar_reply": 0.9394,
+      "ddi": 0.2977,
+      "ddi_ltr": 0.2977,
+      "decision_tokens": 5,
+      "by_kind": {
+        "sensitivity": 0.2977
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.2977
+      },
+      "mean_entropy_reply": 0.4346,
+      "mean_entropy_decision": 0.6274
+    },
+    {
+      "problem": "Prob091_2012_q2b",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8941,
+      "global_ar": 0.9531,
+      "local_ar_reply": 0.8941,
+      "global_ar_reply": 0.9531,
+      "ddi": 0.4159,
+      "ddi_ltr": 0.4159,
+      "decision_tokens": 15,
+      "by_kind": {
+        "case_selector": 0.2471,
+        "nonblocking": 0.6314,
+        "sensitivity": 0.2157
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.2471,
+        "nonblocking": 0.6314,
+        "sensitivity": 0.2157
+      },
+      "mean_entropy_reply": 0.3403,
+      "mean_entropy_decision": 0.4938
+    },
+    {
+      "problem": "Prob092_gatesv100",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.949,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.949,
+      "global_ar_reply": 0.9805,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3073,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob093_ece241_2014_q3",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 213,
+      "local_ar": 0.8824,
+      "global_ar": 0.9453,
+      "local_ar_reply": 0.8726,
+      "global_ar_reply": 0.939,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5268,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob094_gatesv",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9529,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.9529,
+      "global_ar_reply": 0.9805,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.1705,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob095_review2015_fsmshift",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 219,
+      "local_ar": 0.9216,
+      "global_ar": 0.9336,
+      "local_ar_reply": 0.9083,
+      "global_ar_reply": 0.9224,
+      "ddi": 0.3308,
+      "ddi_ltr": 0.3308,
+      "decision_tokens": 16,
+      "by_kind": {
+        "edge": 0.25,
+        "nonblocking": 0.406,
+        "reset": 0.4312,
+        "sensitivity": 0.2807
+      },
+      "by_kind_ltr": {
+        "edge": 0.25,
+        "nonblocking": 0.406,
+        "reset": 0.4312,
+        "sensitivity": 0.2807
+      },
+      "mean_entropy_reply": 0.3677,
+      "mean_entropy_decision": 0.386
+    },
+    {
+      "problem": "Prob096_review2015_fsmseq",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9294,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9294,
+      "global_ar_reply": 0.9766,
+      "ddi": 0.4082,
+      "ddi_ltr": 0.4082,
+      "decision_tokens": 21,
+      "by_kind": {
+        "case_selector": 0.3843,
+        "edge": 0.2451,
+        "nonblocking": 0.6137,
+        "reset": 0.2863,
+        "sensitivity": 0.2471
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.3843,
+        "edge": 0.2451,
+        "nonblocking": 0.6137,
+        "reset": 0.2863,
+        "sensitivity": 0.2471
+      },
+      "mean_entropy_reply": 0.3138,
+      "mean_entropy_decision": 0.311
+    },
+    {
+      "problem": "Prob097_mux9to1v",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 1.0,
+      "global_ar": 1.0,
+      "local_ar_reply": 1.0,
+      "global_ar_reply": 1.0,
+      "ddi": 0.5914,
+      "ddi_ltr": 0.5914,
+      "decision_tokens": 5,
+      "by_kind": {
+        "case_selector": 0.502,
+        "default": 0.9725,
+        "sensitivity": 0.4784
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.502,
+        "default": 0.9725,
+        "sensitivity": 0.4784
+      },
+      "mean_entropy_reply": 0.0936,
+      "mean_entropy_decision": 0.5698
+    },
+    {
+      "problem": "Prob098_circuit7",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 101,
+      "local_ar": 0.9882,
+      "global_ar": 0.9961,
+      "local_ar_reply": 0.97,
+      "global_ar_reply": 0.9901,
+      "ddi": 0.59,
+      "ddi_ltr": 0.59,
+      "decision_tokens": 5,
+      "by_kind": {
+        "edge": 0.585,
+        "sensitivity": 0.59
+      },
+      "by_kind_ltr": {
+        "edge": 0.585,
+        "sensitivity": 0.59
+      },
+      "mean_entropy_reply": 0.5663,
+      "mean_entropy_decision": 0.2562
+    },
+    {
+      "problem": "Prob099_m2014_q6c",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9255,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.9255,
+      "global_ar_reply": 0.9727,
+      "ddi": 0.2309,
+      "ddi_ltr": 0.2284,
+      "decision_tokens": 8,
+      "by_kind": {
+        "case_selector": 0.2431,
+        "sensitivity": 0.2235
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.2431,
+        "sensitivity": 0.2196
+      },
+      "mean_entropy_reply": 0.3013,
+      "mean_entropy_decision": 0.6539
+    },
+    {
+      "problem": "Prob100_fsm3comb",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 210,
+      "local_ar": 0.9608,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.9522,
+      "global_ar_reply": 0.9762,
+      "ddi": 0.4234,
+      "ddi_ltr": 0.4234,
+      "decision_tokens": 4,
+      "by_kind": {
+        "case_selector": 0.4306,
+        "sensitivity": 0.4019
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.4306,
+        "sensitivity": 0.4019
+      },
+      "mean_entropy_reply": 0.2661,
+      "mean_entropy_decision": 0.8076
+    },
+    {
+      "problem": "Prob101_circuit4",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8314,
+      "global_ar": 0.9336,
+      "local_ar_reply": 0.8314,
+      "global_ar_reply": 0.9336,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4709,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob102_circuit3",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8667,
+      "global_ar": 0.9531,
+      "local_ar_reply": 0.8667,
+      "global_ar_reply": 0.9531,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3866,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob103_circuit2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9059,
+      "global_ar": 0.9648,
+      "local_ar_reply": 0.9059,
+      "global_ar_reply": 0.9648,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4252,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob104_mt2015_muxdff",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 246,
+      "local_ar": 0.898,
+      "global_ar": 0.9531,
+      "local_ar_reply": 0.9224,
+      "global_ar_reply": 0.9634,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4763,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob105_rotate100",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 165,
+      "local_ar": 0.9647,
+      "global_ar": 0.9297,
+      "local_ar_reply": 0.9451,
+      "global_ar_reply": 0.8909,
+      "ddi": 0.4733,
+      "ddi_ltr": 0.4764,
+      "decision_tokens": 8,
+      "by_kind": {
+        "edge": 0.375,
+        "nonblocking": 0.6301,
+        "sensitivity": 0.3793
+      },
+      "by_kind_ltr": {
+        "edge": 0.3811,
+        "nonblocking": 0.6301,
+        "sensitivity": 0.3841
+      },
+      "mean_entropy_reply": 0.2286,
+      "mean_entropy_decision": 0.2629
+    },
+    {
+      "problem": "Prob106_always_nolatches",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 143,
+      "local_ar": 0.9647,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.9366,
+      "global_ar_reply": 0.972,
+      "ddi": 0.3795,
+      "ddi_ltr": 0.3795,
+      "decision_tokens": 9,
+      "by_kind": {
+        "case_selector": 0.3486,
+        "default": 0.7958,
+        "sensitivity": 0.3063
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.3486,
+        "default": 0.7958,
+        "sensitivity": 0.3063
+      },
+      "mean_entropy_reply": 0.2401,
+      "mean_entropy_decision": 0.6462
+    },
+    {
+      "problem": "Prob107_fsm1s",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8706,
+      "global_ar": 0.918,
+      "local_ar_reply": 0.8706,
+      "global_ar_reply": 0.918,
+      "ddi": 0.7061,
+      "ddi_ltr": 0.7061,
+      "decision_tokens": 18,
+      "by_kind": {
+        "case_selector": 0.7294,
+        "edge": 0.6216,
+        "nonblocking": 0.8494,
+        "reset": 0.6627,
+        "sensitivity": 0.6235
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.7294,
+        "edge": 0.6216,
+        "nonblocking": 0.8494,
+        "reset": 0.6627,
+        "sensitivity": 0.6235
+      },
+      "mean_entropy_reply": 0.6293,
+      "mean_entropy_decision": 0.3415
+    },
+    {
+      "problem": "Prob108_rule90",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9294,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9294,
+      "global_ar_reply": 0.9688,
+      "ddi": 0.3703,
+      "ddi_ltr": 0.3696,
+      "decision_tokens": 12,
+      "by_kind": {
+        "edge": 0.3608,
+        "nonblocking": 0.4078,
+        "sensitivity": 0.3627
+      },
+      "by_kind_ltr": {
+        "edge": 0.3608,
+        "nonblocking": 0.4039,
+        "sensitivity": 0.3627
+      },
+      "mean_entropy_reply": 0.3826,
+      "mean_entropy_decision": 0.5078
+    },
+    {
+      "problem": "Prob109_fsm1",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 226,
+      "local_ar": 0.9059,
+      "global_ar": 0.957,
+      "local_ar_reply": 0.8933,
+      "global_ar_reply": 0.9513,
+      "ddi": 0.3551,
+      "ddi_ltr": 0.3551,
+      "decision_tokens": 20,
+      "by_kind": {
+        "case_selector": 0.4089,
+        "edge": 0.2378,
+        "nonblocking": 0.5742,
+        "reset": 0.2911,
+        "sensitivity": 0.2422
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.4089,
+        "edge": 0.2378,
+        "nonblocking": 0.5742,
+        "reset": 0.2911,
+        "sensitivity": 0.2422
+      },
+      "mean_entropy_reply": 0.4458,
+      "mean_entropy_decision": 0.3224
+    },
+    {
+      "problem": "Prob110_fsm2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8941,
+      "global_ar": 0.957,
+      "local_ar_reply": 0.8941,
+      "global_ar_reply": 0.957,
+      "ddi": 0.5542,
+      "ddi_ltr": 0.5542,
+      "decision_tokens": 3,
+      "by_kind": {
+        "reset": 0.5627,
+        "sensitivity": 0.5373
+      },
+      "by_kind_ltr": {
+        "reset": 0.5627,
+        "sensitivity": 0.5373
+      },
+      "mean_entropy_reply": 0.4492,
+      "mean_entropy_decision": 1.4655
+    },
+    {
+      "problem": "Prob111_fsm2s",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8627,
+      "global_ar": 0.9375,
+      "local_ar_reply": 0.8627,
+      "global_ar_reply": 0.9375,
+      "ddi": 0.6885,
+      "ddi_ltr": 0.6888,
+      "decision_tokens": 14,
+      "by_kind": {
+        "case_selector": 0.7301,
+        "sensitivity": 0.6574
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.7314,
+        "sensitivity": 0.6569
+      },
+      "mean_entropy_reply": 0.5105,
+      "mean_entropy_decision": 0.6171
+    },
+    {
+      "problem": "Prob112_always_case2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 103,
+      "local_ar": 0.9216,
+      "global_ar": 0.9648,
+      "local_ar_reply": 0.8333,
+      "global_ar_reply": 0.9223,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.461,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob113_2012_q1g",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 107,
+      "local_ar": 0.9333,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.8396,
+      "global_ar_reply": 0.9439,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.5622,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob114_bugs_case",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9529,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.9529,
+      "global_ar_reply": 0.9844,
+      "ddi": 0.2,
+      "ddi_ltr": 0.2,
+      "decision_tokens": 3,
+      "by_kind": {
+        "case_selector": 0.2294,
+        "sensitivity": 0.1412
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.2294,
+        "sensitivity": 0.1412
+      },
+      "mean_entropy_reply": 0.1396,
+      "mean_entropy_decision": 0.9803
+    },
+    {
+      "problem": "Prob115_shift18",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 173,
+      "local_ar": 0.9529,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.9302,
+      "global_ar_reply": 0.9769,
+      "ddi": 0.4982,
+      "ddi_ltr": 0.4979,
+      "decision_tokens": 22,
+      "by_kind": {
+        "case_selector": 0.593,
+        "edge": 0.3924,
+        "nonblocking": 0.7198,
+        "sensitivity": 0.3987
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.593,
+        "edge": 0.3924,
+        "nonblocking": 0.7198,
+        "sensitivity": 0.3983
+      },
+      "mean_entropy_reply": 0.2473,
+      "mean_entropy_decision": 0.4189
+    },
+    {
+      "problem": "Prob116_m2014_q3",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 206,
+      "local_ar": 0.898,
+      "global_ar": 0.918,
+      "local_ar_reply": 0.8878,
+      "global_ar_reply": 0.9029,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.2895,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob117_circuit9",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8706,
+      "global_ar": 0.957,
+      "local_ar_reply": 0.8706,
+      "global_ar_reply": 0.957,
+      "ddi": 0.6492,
+      "ddi_ltr": 0.6492,
+      "decision_tokens": 9,
+      "by_kind": {
+        "case_selector": 0.7176,
+        "edge": 0.6,
+        "nonblocking": 0.6706,
+        "sensitivity": 0.6039
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.7176,
+        "edge": 0.602,
+        "nonblocking": 0.6706,
+        "sensitivity": 0.6039
+      },
+      "mean_entropy_reply": 0.3791,
+      "mean_entropy_decision": 0.604
+    },
+    {
+      "problem": "Prob118_history_shift",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 177,
+      "local_ar": 0.9882,
+      "global_ar": 0.9961,
+      "local_ar_reply": 0.983,
+      "global_ar_reply": 0.9944,
+      "ddi": 0.5553,
+      "ddi_ltr": 0.5553,
+      "decision_tokens": 15,
+      "by_kind": {
+        "edge": 0.4972,
+        "nonblocking": 0.7235,
+        "reset": 0.5653,
+        "sensitivity": 0.5028
+      },
+      "by_kind_ltr": {
+        "edge": 0.4972,
+        "nonblocking": 0.7235,
+        "reset": 0.5653,
+        "sensitivity": 0.5028
+      },
+      "mean_entropy_reply": 0.2389,
+      "mean_entropy_decision": 0.3733
+    },
+    {
+      "problem": "Prob119_fsm3",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9333,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.9333,
+      "global_ar_reply": 0.9727,
+      "ddi": 0.7994,
+      "ddi_ltr": 0.7998,
+      "decision_tokens": 19,
+      "by_kind": {
+        "case_selector": 0.4405,
+        "edge": 0.9471,
+        "reset": 0.9863,
+        "sensitivity": 0.8496
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.4431,
+        "edge": 0.9471,
+        "reset": 0.9863,
+        "sensitivity": 0.8496
+      },
+      "mean_entropy_reply": 0.4266,
+      "mean_entropy_decision": 0.524
+    },
+    {
+      "problem": "Prob120_fsm3s",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9294,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.9294,
+      "global_ar_reply": 0.9727,
+      "ddi": 0.7148,
+      "ddi_ltr": 0.7151,
+      "decision_tokens": 29,
+      "by_kind": {
+        "case_selector": 0.7956,
+        "nonblocking": 0.7394,
+        "reset": 0.5333,
+        "sensitivity": 0.638
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.7961,
+        "nonblocking": 0.7399,
+        "reset": 0.5333,
+        "sensitivity": 0.638
+      },
+      "mean_entropy_reply": 0.4415,
+      "mean_entropy_decision": 0.461
+    },
+    {
+      "problem": "Prob121_2014_q3bfsm",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9412,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9412,
+      "global_ar_reply": 0.9688,
+      "ddi": 0.7285,
+      "ddi_ltr": 0.7283,
+      "decision_tokens": 17,
+      "by_kind": {
+        "case_selector": 0.2725,
+        "default": 0.8157,
+        "edge": 0.9196,
+        "nonblocking": 0.9725,
+        "reset": 0.9529,
+        "sensitivity": 0.8553
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.2725,
+        "default": 0.8157,
+        "edge": 0.9196,
+        "nonblocking": 0.9725,
+        "reset": 0.9529,
+        "sensitivity": 0.8549
+      },
+      "mean_entropy_reply": 0.3829,
+      "mean_entropy_decision": 0.4601
+    },
+    {
+      "problem": "Prob122_kmap4",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.851,
+      "global_ar": 0.9453,
+      "local_ar_reply": 0.851,
+      "global_ar_reply": 0.9453,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.4434,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob123_bugs_addsubz",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 186,
+      "local_ar": 0.9216,
+      "global_ar": 0.918,
+      "local_ar_reply": 0.8919,
+      "global_ar_reply": 0.8871,
+      "ddi": 0.6984,
+      "ddi_ltr": 0.6984,
+      "decision_tokens": 5,
+      "by_kind": {
+        "case_selector": 0.7054,
+        "sensitivity": 0.6703
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.7054,
+        "sensitivity": 0.6703
+      },
+      "mean_entropy_reply": 0.4746,
+      "mean_entropy_decision": 0.0205
+    },
+    {
+      "problem": "Prob124_rule110",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 179,
+      "local_ar": 0.8863,
+      "global_ar": 0.9453,
+      "local_ar_reply": 0.8539,
+      "global_ar_reply": 0.9274,
+      "ddi": 0.4389,
+      "ddi_ltr": 0.4382,
+      "decision_tokens": 8,
+      "by_kind": {
+        "edge": 0.3792,
+        "nonblocking": 0.4972,
+        "sensitivity": 0.4195
+      },
+      "by_kind_ltr": {
+        "edge": 0.3792,
+        "nonblocking": 0.4972,
+        "sensitivity": 0.4185
+      },
+      "mean_entropy_reply": 0.4351,
+      "mean_entropy_decision": 0.3697
+    },
+    {
+      "problem": "Prob125_kmap3",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 104,
+      "local_ar": 0.8784,
+      "global_ar": 0.9492,
+      "local_ar_reply": 0.8447,
+      "global_ar_reply": 0.9423,
+      "ddi": 0.4434,
+      "ddi_ltr": 0.4434,
+      "decision_tokens": 6,
+      "by_kind": {
+        "case_selector": 0.3592,
+        "default": 0.8641
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.3592,
+        "default": 0.8641
+      },
+      "mean_entropy_reply": 0.4968,
+      "mean_entropy_decision": 1.0766
+    },
+    {
+      "problem": "Prob126_circuit6",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9412,
+      "global_ar": 0.9805,
+      "local_ar_reply": 0.9412,
+      "global_ar_reply": 0.9805,
+      "ddi": 0.1039,
+      "ddi_ltr": 0.1039,
+      "decision_tokens": 2,
+      "by_kind": {
+        "case_selector": 0.1039
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.1039
+      },
+      "mean_entropy_reply": 0.1672,
+      "mean_entropy_decision": 0.4995
+    },
+    {
+      "problem": "Prob127_lemmings1",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9412,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9412,
+      "global_ar_reply": 0.9766,
+      "ddi": 0.5043,
+      "ddi_ltr": 0.5043,
+      "decision_tokens": 22,
+      "by_kind": {
+        "case_selector": 0.4941,
+        "edge": 0.3706,
+        "nonblocking": 0.7188,
+        "reset": 0.4176,
+        "sensitivity": 0.3745
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.4941,
+        "edge": 0.3706,
+        "nonblocking": 0.7188,
+        "reset": 0.4176,
+        "sensitivity": 0.3745
+      },
+      "mean_entropy_reply": 0.3499,
+      "mean_entropy_decision": 0.4083
+    },
+    {
+      "problem": "Prob128_fsm_ps2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8863,
+      "global_ar": 0.957,
+      "local_ar_reply": 0.8863,
+      "global_ar_reply": 0.957,
+      "ddi": 0.4881,
+      "ddi_ltr": 0.4882,
+      "decision_tokens": 22,
+      "by_kind": {
+        "case_selector": 0.4549,
+        "edge": 0.3235,
+        "nonblocking": 0.6754,
+        "reset": 0.3647,
+        "sensitivity": 0.3255
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.4549,
+        "edge": 0.3235,
+        "nonblocking": 0.6758,
+        "reset": 0.3647,
+        "sensitivity": 0.3255
+      },
+      "mean_entropy_reply": 0.4049,
+      "mean_entropy_decision": 0.2022
+    },
+    {
+      "problem": "Prob129_ece241_2013_q8",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 236,
+      "local_ar": 0.9098,
+      "global_ar": 0.7656,
+      "local_ar_reply": 0.9021,
+      "global_ar_reply": 0.7458,
+      "ddi": 0.4457,
+      "ddi_ltr": 0.4468,
+      "decision_tokens": 28,
+      "by_kind": {
+        "case_selector": 0.5319,
+        "edge": 0.2787,
+        "nonblocking": 0.6563,
+        "reset": 0.334,
+        "sensitivity": 0.3035
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.5362,
+        "edge": 0.2787,
+        "nonblocking": 0.6577,
+        "reset": 0.334,
+        "sensitivity": 0.3039
+      },
+      "mean_entropy_reply": 0.5097,
+      "mean_entropy_decision": 0.4951
+    },
+    {
+      "problem": "Prob130_circuit5",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9765,
+      "global_ar_reply": 0.9922,
+      "ddi": 0.2765,
+      "ddi_ltr": 0.2765,
+      "decision_tokens": 4,
+      "by_kind": {
+        "case_selector": 0.2824,
+        "sensitivity": 0.2588
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.2824,
+        "sensitivity": 0.2588
+      },
+      "mean_entropy_reply": 0.1429,
+      "mean_entropy_decision": 0.9084
+    },
+    {
+      "problem": "Prob131_mt2015_q4",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9765,
+      "global_ar_reply": 0.9922,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.2593,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob132_always_if2",
+      "sample": 0,
+      "pass": true,
+      "reply_tokens": 246,
+      "local_ar": 0.8588,
+      "global_ar": 0.1914,
+      "local_ar_reply": 0.8571,
+      "global_ar_reply": 0.1951,
+      "ddi": 0.5265,
+      "ddi_ltr": 0.5306,
+      "decision_tokens": 2,
+      "by_kind": {
+        "sensitivity": 0.5265
+      },
+      "by_kind_ltr": {
+        "sensitivity": 0.5306
+      },
+      "mean_entropy_reply": 0.5412,
+      "mean_entropy_decision": 0.0333
+    },
+    {
+      "problem": "Prob133_2014_q3fsm",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9294,
+      "global_ar": 0.9648,
+      "local_ar_reply": 0.9294,
+      "global_ar_reply": 0.9648,
+      "ddi": 0.5424,
+      "ddi_ltr": 0.5424,
+      "decision_tokens": 22,
+      "by_kind": {
+        "case_selector": 0.5255,
+        "edge": 0.3941,
+        "nonblocking": 0.7063,
+        "reset": 0.4353,
+        "sensitivity": 0.3961
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.5255,
+        "edge": 0.3941,
+        "nonblocking": 0.7063,
+        "reset": 0.4353,
+        "sensitivity": 0.3961
+      },
+      "mean_entropy_reply": 0.3732,
+      "mean_entropy_decision": 0.2312
+    },
+    {
+      "problem": "Prob134_2014_q3c",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 250,
+      "local_ar": 0.9333,
+      "global_ar": 0.9766,
+      "local_ar_reply": 0.9317,
+      "global_ar_reply": 0.976,
+      "ddi": 0.5772,
+      "ddi_ltr": 0.577,
+      "decision_tokens": 15,
+      "by_kind": {
+        "case_selector": 0.2932,
+        "default": 0.8474,
+        "edge": 0.9297,
+        "nonblocking": 0.9639,
+        "sensitivity": 0.5968
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.2932,
+        "default": 0.8474,
+        "edge": 0.9297,
+        "nonblocking": 0.9639,
+        "sensitivity": 0.5964
+      },
+      "mean_entropy_reply": 0.2855,
+      "mean_entropy_decision": 0.6479
+    },
+    {
+      "problem": "Prob135_m2014_q6b",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8902,
+      "global_ar": 0.8555,
+      "local_ar_reply": 0.8902,
+      "global_ar_reply": 0.8555,
+      "ddi": 0.1588,
+      "ddi_ltr": 0.1588,
+      "decision_tokens": 4,
+      "by_kind": {
+        "case_selector": 0.1647,
+        "sensitivity": 0.1412
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.1647,
+        "sensitivity": 0.1412
+      },
+      "mean_entropy_reply": 0.2501,
+      "mean_entropy_decision": 1.0324
+    },
+    {
+      "problem": "Prob136_m2014_q6",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9176,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9176,
+      "global_ar_reply": 0.9688,
+      "ddi": 0.5564,
+      "ddi_ltr": 0.5564,
+      "decision_tokens": 16,
+      "by_kind": {
+        "case_selector": 0.698,
+        "edge": 0.4922,
+        "nonblocking": 0.5765,
+        "reset": 0.5333,
+        "sensitivity": 0.5122
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.698,
+        "edge": 0.4922,
+        "nonblocking": 0.5765,
+        "reset": 0.5333,
+        "sensitivity": 0.5122
+      },
+      "mean_entropy_reply": 0.3211,
+      "mean_entropy_decision": 0.3862
+    },
+    {
+      "problem": "Prob137_fsm_serial",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.898,
+      "global_ar": 0.9609,
+      "local_ar_reply": 0.898,
+      "global_ar_reply": 0.9609,
+      "ddi": 0.5448,
+      "ddi_ltr": 0.5448,
+      "decision_tokens": 24,
+      "by_kind": {
+        "case_selector": 0.5686,
+        "edge": 0.3745,
+        "nonblocking": 0.6877,
+        "reset": 0.4157,
+        "sensitivity": 0.3765
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.5686,
+        "edge": 0.3745,
+        "nonblocking": 0.6877,
+        "reset": 0.4157,
+        "sensitivity": 0.3765
+      },
+      "mean_entropy_reply": 0.3812,
+      "mean_entropy_decision": 0.2042
+    },
+    {
+      "problem": "Prob138_2012_q2fsm",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.898,
+      "global_ar": 0.9609,
+      "local_ar_reply": 0.898,
+      "global_ar_reply": 0.9609,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.3463,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob139_2013_q2bfsm",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8941,
+      "global_ar": 0.9492,
+      "local_ar_reply": 0.8941,
+      "global_ar_reply": 0.9492,
+      "ddi": 0.5745,
+      "ddi_ltr": 0.5749,
+      "decision_tokens": 28,
+      "by_kind": {
+        "edge": 0.4059,
+        "nonblocking": 0.7093,
+        "reset": 0.451,
+        "sensitivity": 0.4094
+      },
+      "by_kind_ltr": {
+        "edge": 0.4059,
+        "nonblocking": 0.7098,
+        "reset": 0.451,
+        "sensitivity": 0.4098
+      },
+      "mean_entropy_reply": 0.4003,
+      "mean_entropy_decision": 0.5248
+    },
+    {
+      "problem": "Prob140_fsm_hdlc",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9647,
+      "global_ar": 0.9844,
+      "local_ar_reply": 0.9647,
+      "global_ar_reply": 0.9844,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.2529,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob141_count_clock",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9059,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9059,
+      "global_ar_reply": 0.9688,
+      "ddi": 0.4648,
+      "ddi_ltr": 0.4648,
+      "decision_tokens": 21,
+      "by_kind": {
+        "edge": 0.4163,
+        "nonblocking": 0.5745,
+        "reset": 0.3961,
+        "sensitivity": 0.4227
+      },
+      "by_kind_ltr": {
+        "edge": 0.4163,
+        "nonblocking": 0.5745,
+        "reset": 0.3961,
+        "sensitivity": 0.4227
+      },
+      "mean_entropy_reply": 0.3846,
+      "mean_entropy_decision": 0.2812
+    },
+    {
+      "problem": "Prob142_lemmings2",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8863,
+      "global_ar": 0.9609,
+      "local_ar_reply": 0.8863,
+      "global_ar_reply": 0.9609,
+      "ddi": 0.554,
+      "ddi_ltr": 0.5543,
+      "decision_tokens": 29,
+      "by_kind": {
+        "case_selector": 0.5569,
+        "edge": 0.3588,
+        "nonblocking": 0.7112,
+        "reset": 0.4059,
+        "sensitivity": 0.3627
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.5569,
+        "edge": 0.3588,
+        "nonblocking": 0.7118,
+        "reset": 0.4059,
+        "sensitivity": 0.3627
+      },
+      "mean_entropy_reply": 0.5578,
+      "mean_entropy_decision": 0.2755
+    },
+    {
+      "problem": "Prob143_fsm_onehot",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9765,
+      "global_ar": 0.9922,
+      "local_ar_reply": 0.9765,
+      "global_ar_reply": 0.9922,
+      "ddi": 0.4635,
+      "ddi_ltr": 0.4635,
+      "decision_tokens": 5,
+      "by_kind": {
+        "case_selector": 0.4686,
+        "sensitivity": 0.4431
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.4686,
+        "sensitivity": 0.4431
+      },
+      "mean_entropy_reply": 0.3328,
+      "mean_entropy_decision": 0.82
+    },
+    {
+      "problem": "Prob144_conwaylife",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.898,
+      "global_ar": 0.9648,
+      "local_ar_reply": 0.898,
+      "global_ar_reply": 0.9648,
+      "ddi": null,
+      "ddi_ltr": null,
+      "decision_tokens": 0,
+      "by_kind": {},
+      "by_kind_ltr": {},
+      "mean_entropy_reply": 0.8137,
+      "mean_entropy_decision": null
+    },
+    {
+      "problem": "Prob145_circuit8",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9176,
+      "global_ar": 0.8984,
+      "local_ar_reply": 0.9176,
+      "global_ar_reply": 0.8984,
+      "ddi": 0.2471,
+      "ddi_ltr": 0.2471,
+      "decision_tokens": 5,
+      "by_kind": {
+        "edge": 0.2451,
+        "sensitivity": 0.2471
+      },
+      "by_kind_ltr": {
+        "edge": 0.2451,
+        "sensitivity": 0.2471
+      },
+      "mean_entropy_reply": 0.3814,
+      "mean_entropy_decision": 0.56
+    },
+    {
+      "problem": "Prob146_fsm_serialdata",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9059,
+      "global_ar": 0.918,
+      "local_ar_reply": 0.9059,
+      "global_ar_reply": 0.918,
+      "ddi": 0.4784,
+      "ddi_ltr": 0.4797,
+      "decision_tokens": 25,
+      "by_kind": {
+        "case_selector": 0.4588,
+        "edge": 0.2647,
+        "nonblocking": 0.6559,
+        "reset": 0.3098,
+        "sensitivity": 0.2671
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.4588,
+        "edge": 0.2686,
+        "nonblocking": 0.6559,
+        "reset": 0.3098,
+        "sensitivity": 0.2706
+      },
+      "mean_entropy_reply": 0.3886,
+      "mean_entropy_decision": 0.2058
+    },
+    {
+      "problem": "Prob147_circuit10",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 110,
+      "local_ar": 0.8275,
+      "global_ar": 0.9297,
+      "local_ar_reply": 0.789,
+      "global_ar_reply": 0.9273,
+      "ddi": 0.4128,
+      "ddi_ltr": 0.4128,
+      "decision_tokens": 5,
+      "by_kind": {
+        "edge": 0.4083,
+        "sensitivity": 0.4128
+      },
+      "by_kind_ltr": {
+        "edge": 0.4083,
+        "sensitivity": 0.4128
+      },
+      "mean_entropy_reply": 0.545,
+      "mean_entropy_decision": 0.7542
+    },
+    {
+      "problem": "Prob148_2013_q2afsm",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8941,
+      "global_ar": 0.9141,
+      "local_ar_reply": 0.8941,
+      "global_ar_reply": 0.9141,
+      "ddi": 0.4039,
+      "ddi_ltr": 0.4039,
+      "decision_tokens": 5,
+      "by_kind": {
+        "case_selector": 0.2745,
+        "default": 0.9451,
+        "sensitivity": 0.251
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.2745,
+        "default": 0.9451,
+        "sensitivity": 0.251
+      },
+      "mean_entropy_reply": 0.3403,
+      "mean_entropy_decision": 1.0033
+    },
+    {
+      "problem": "Prob149_ece241_2013_q4",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9176,
+      "global_ar": 0.9727,
+      "local_ar_reply": 0.9176,
+      "global_ar_reply": 0.9727,
+      "ddi": 0.4739,
+      "ddi_ltr": 0.4739,
+      "decision_tokens": 20,
+      "by_kind": {
+        "edge": 0.3353,
+        "nonblocking": 0.6067,
+        "reset": 0.3765,
+        "sensitivity": 0.3373
+      },
+      "by_kind_ltr": {
+        "edge": 0.3353,
+        "nonblocking": 0.6067,
+        "reset": 0.3765,
+        "sensitivity": 0.3373
+      },
+      "mean_entropy_reply": 0.3297,
+      "mean_entropy_decision": 0.2467
+    },
+    {
+      "problem": "Prob150_review2015_fsmonehot",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9765,
+      "global_ar": 0.9883,
+      "local_ar_reply": 0.9765,
+      "global_ar_reply": 0.9883,
+      "ddi": 0.4922,
+      "ddi_ltr": 0.4922,
+      "decision_tokens": 4,
+      "by_kind": {
+        "case_selector": 0.498,
+        "sensitivity": 0.4745
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.498,
+        "sensitivity": 0.4745
+      },
+      "mean_entropy_reply": 0.2741,
+      "mean_entropy_decision": 0.7449
+    },
+    {
+      "problem": "Prob151_review2015_fsm",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8902,
+      "global_ar": 0.957,
+      "local_ar_reply": 0.8902,
+      "global_ar_reply": 0.957,
+      "ddi": 0.5545,
+      "ddi_ltr": 0.5545,
+      "decision_tokens": 27,
+      "by_kind": {
+        "case_selector": 0.5882,
+        "edge": 0.3549,
+        "nonblocking": 0.6857,
+        "reset": 0.3961,
+        "sensitivity": 0.3569
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.5882,
+        "edge": 0.3549,
+        "nonblocking": 0.6857,
+        "reset": 0.3961,
+        "sensitivity": 0.3569
+      },
+      "mean_entropy_reply": 0.5026,
+      "mean_entropy_decision": 0.2407
+    },
+    {
+      "problem": "Prob152_lemmings3",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9098,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9098,
+      "global_ar_reply": 0.9688,
+      "ddi": 0.5573,
+      "ddi_ltr": 0.5573,
+      "decision_tokens": 25,
+      "by_kind": {
+        "case_selector": 0.651,
+        "edge": 0.4098,
+        "nonblocking": 0.6929,
+        "reset": 0.4569,
+        "sensitivity": 0.4137
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.651,
+        "edge": 0.4098,
+        "nonblocking": 0.6929,
+        "reset": 0.4569,
+        "sensitivity": 0.4137
+      },
+      "mean_entropy_reply": 0.4271,
+      "mean_entropy_decision": 0.2577
+    },
+    {
+      "problem": "Prob153_gshare",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9059,
+      "global_ar": 0.9688,
+      "local_ar_reply": 0.9059,
+      "global_ar_reply": 0.9688,
+      "ddi": 0.7375,
+      "ddi_ltr": 0.7375,
+      "decision_tokens": 19,
+      "by_kind": {
+        "edge": 0.6843,
+        "nonblocking": 0.7939,
+        "sensitivity": 0.6867
+      },
+      "by_kind_ltr": {
+        "edge": 0.6843,
+        "nonblocking": 0.7943,
+        "sensitivity": 0.6863
+      },
+      "mean_entropy_reply": 0.3808,
+      "mean_entropy_decision": 0.2789
+    },
+    {
+      "problem": "Prob154_fsm_ps2data",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9412,
+      "global_ar": 0.5156,
+      "local_ar_reply": 0.9412,
+      "global_ar_reply": 0.5156,
+      "ddi": 0.5328,
+      "ddi_ltr": 0.5345,
+      "decision_tokens": 24,
+      "by_kind": {
+        "case_selector": 0.5176,
+        "edge": 0.3549,
+        "nonblocking": 0.6934,
+        "reset": 0.3961,
+        "sensitivity": 0.3569
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.5216,
+        "edge": 0.3549,
+        "nonblocking": 0.6959,
+        "reset": 0.3961,
+        "sensitivity": 0.3569
+      },
+      "mean_entropy_reply": 0.3607,
+      "mean_entropy_decision": 0.1732
+    },
+    {
+      "problem": "Prob155_lemmings4",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.9882,
+      "global_ar": 0.9961,
+      "local_ar_reply": 0.9882,
+      "global_ar_reply": 0.9961,
+      "ddi": 0.5075,
+      "ddi_ltr": 0.5075,
+      "decision_tokens": 27,
+      "by_kind": {
+        "case_selector": 0.4706,
+        "edge": 0.3275,
+        "nonblocking": 0.6856,
+        "reset": 0.3745,
+        "sensitivity": 0.3314
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.4706,
+        "edge": 0.3275,
+        "nonblocking": 0.6856,
+        "reset": 0.3745,
+        "sensitivity": 0.3314
+      },
+      "mean_entropy_reply": 0.4017,
+      "mean_entropy_decision": 0.221
+    },
+    {
+      "problem": "Prob156_review2015_fancytimer",
+      "sample": 0,
+      "pass": false,
+      "reply_tokens": 256,
+      "local_ar": 0.8706,
+      "global_ar": 0.9531,
+      "local_ar_reply": 0.8706,
+      "global_ar_reply": 0.9531,
+      "ddi": 0.584,
+      "ddi_ltr": 0.5842,
+      "decision_tokens": 27,
+      "by_kind": {
+        "case_selector": 0.6157,
+        "edge": 0.3902,
+        "nonblocking": 0.7115,
+        "reset": 0.4314,
+        "sensitivity": 0.3922
+      },
+      "by_kind_ltr": {
+        "case_selector": 0.6157,
+        "edge": 0.3902,
+        "nonblocking": 0.7118,
+        "reset": 0.4314,
+        "sensitivity": 0.3922
+      },
+      "mean_entropy_reply": 0.5772,
+      "mean_entropy_decision": 0.2436
+    }
+  ]
+}

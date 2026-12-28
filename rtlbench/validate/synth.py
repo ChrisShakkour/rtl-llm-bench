@@ -11,6 +11,8 @@ check():  read_verilog -sv; hierarchy -check -top <top>; proc; (count latch cell
 
 port_gate(): the design's top module must have exactly the reference's ports (names, directions, widths), and
   every output bit must be driven (by a cell, an input, or a constant). An empty stub with the right header fails.
+  For a design Yosys cannot synthesize, the ports come from an interface-only read (-lib) and undriven outputs are
+  not judged (the design still has synth_ok = False).
 
 Yosys is looked up in $RTLBENCH_YOSYS (path to the binary), then on PATH; available() says whether it exists.
 """
@@ -43,7 +45,7 @@ def available() -> bool:
 
 
 def _script(files: list[str], top: str) -> str:
-    reads = "\n".join(f"read_verilog -sv {f}" for f in files)
+    reads = "\n".join(f'read_verilog -sv "{f}"' for f in files)  # quoted: paths may contain spaces
     return f"""{reads}
 hierarchy -check -top {top}
 attrmap -remove always_comb
@@ -72,6 +74,14 @@ def check(sources: list[Path], top: str, cwd: Path, timeout: float = 30) -> dict
     elif rc != 0 or not (cwd / "net.json").exists():
         m = ERROR_RE.search(log) or ERROR_RE.search(out)
         res["error"] = (m[1] if m else (out.strip().splitlines() or ["yosys failed"])[-1])[:300]
+        # Not synthesizable: read just the module interfaces (-lib) for the port gate (undriven
+        # outputs cannot be judged without proc, so they stay unknown).
+        reads = "; ".join(f'read_verilog -sv -lib "{f}"' for f in sources)  # interfaces only
+        rc2, _ = run([yosys(), "-q", "-p", f"{reads}; hierarchy -top {top}; write_json net.json"], cwd, timeout)
+        if rc2 == 0 and (cwd / "net.json").exists():
+            mod = json.loads((cwd / "net.json").read_text())["modules"].get(top)
+            if mod is not None:
+                res["ports"] = _ports(mod)
     else:
         lc = (cwd / "latch_count.txt").read_text() if (cwd / "latch_count.txt").exists() else ""
         res["latch_cells"] = int(m[1]) if (m := re.search(r"(\d+) objects", lc)) else 0
@@ -108,27 +118,32 @@ def _undriven(mod: dict) -> list[str]:
 
 
 @lru_cache(maxsize=None)
-def _ref_ports_cached(path: str, mtime: float, top: str) -> tuple:
+def _ref_cached(path: str, mtime: float, top: str) -> tuple:
     with tempfile.TemporaryDirectory(prefix="rtlbench-ys-") as d:
         r = check([Path(path)], top, Path(d))
     if r["ports"] is None:
         raise RuntimeError(f"Yosys could not read the reference {path}: {r['error']}")
-    return tuple(sorted((k, tuple(v)) for k, v in r["ports"].items()))
+    return tuple(sorted((k, tuple(v)) for k, v in r["ports"].items())), tuple(r["undriven"] or ())
 
 
 def ref_ports(ref: Path, top: str = "RefModule") -> dict:
-    """Port signature of the reference module (cached per file)."""
-    return {k: list(v) for k, v in _ref_ports_cached(str(ref), ref.stat().st_mtime, top)}
+    """Port signature of the reference module (cached per file), with the outputs the reference itself leaves
+    undriven under the key "__undriven__" (e.g. RTLLM alu's carry/negative/overflow, which no test checks)."""
+    ports, undriven = _ref_cached(str(ref), ref.stat().st_mtime, top)
+    return {k: list(v) for k, v in ports} | {"__undriven__": list(undriven)}
 
 
 def port_gate(design: dict, ref: dict) -> dict:
-    """Compare a check() result's ports with the reference ports. {ok, missing, extra, mismatched, undriven}."""
+    """Compare a check() result's ports with the reference ports. {ok, missing, extra, mismatched, undriven}.
+    An output must be driven unless the reference leaves it undriven too."""
+    ref = dict(ref)
+    allowed = set(ref.pop("__undriven__", []))
     ports = design.get("ports")
     if ports is None:  # the design did not elaborate: nothing to compare
         return {"ok": False, "missing": None, "extra": None, "mismatched": None, "undriven": None}
     missing = sorted(set(ref) - set(ports))
     extra = sorted(set(ports) - set(ref))
     mismatched = {k: {"design": ports[k], "ref": ref[k]} for k in sorted(set(ref) & set(ports)) if ports[k] != ref[k]}
-    undriven = design.get("undriven") or []
+    undriven = [u for u in design.get("undriven") or [] if u not in allowed]  # None (not synthesizable): not judged
     return {"ok": not (missing or extra or mismatched or undriven), "missing": missing, "extra": extra,
             "mismatched": mismatched, "undriven": undriven}

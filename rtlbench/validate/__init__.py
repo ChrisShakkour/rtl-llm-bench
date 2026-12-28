@@ -9,7 +9,7 @@ from rtlbench.validate.classify import CATEGORIES, classify
 from rtlbench.validate.extract import extract_code
 from rtlbench.validate import synth
 from rtlbench.validate.reward import reward_terms
-from rtlbench.validate.sim import simulate
+from rtlbench.validate.sim import simulate, simulate_rtllm
 
 __all__ = ["CATEGORIES", "classify", "extract_code", "simulate", "validate_sample"]
 
@@ -25,7 +25,11 @@ def validate_sample(sample_dir: Path, problem: Problem, timeout: float = 60) -> 
         res = {"status": "no_code"}
     else:
         (sample_dir / design).write_text(code)
-        sim = simulate(problem.test, problem.ref, [Path(design)], sample_dir, timeout)
+        if problem.extra.get("harness") == "rtllm":
+            sim = simulate_rtllm(problem.test, [Path(design)], sample_dir, problem.extra["files"],
+                                 problem.extra["iverilog_flags"], timeout)
+        else:
+            sim = simulate(problem.test, problem.ref, [Path(design)], sample_dir, timeout)
         log = "\n\n".join(sim.log)
         (sample_dir / "validation.log").write_text(log)
         res = {"status": sim.status, "mismatches": sim.mismatches, "samples": sim.samples}
@@ -35,7 +39,7 @@ def validate_sample(sample_dir: Path, problem: Problem, timeout: float = 60) -> 
         s = gate = None
         if code is not None:
             s = synth.check([Path(design)], problem.top, sample_dir)
-            gate = synth.port_gate(s, synth.ref_ports(problem.ref))
+            gate = synth.port_gate(s, synth.ref_ports(problem.ref, problem.extra.get("ref_top", "RefModule")))
         res |= {"synth": s, "port_gate": gate,
                 "reward": reward_terms(res["status"], s and s["synth_ok"], gate and gate["ok"])}
     (sample_dir / "validation.json").write_text(json.dumps(res, indent=2))

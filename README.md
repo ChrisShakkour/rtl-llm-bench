@@ -9,7 +9,7 @@ dataset ─▶ prompt ─▶ model backend ─▶ flow ─▶ extract code ─�
 
 | Part | Where | Now |
 |---|---|---|
-| Datasets | `rtlbench/datasets/` | verilog-eval v2 spec-to-rtl (156 problems, read only in place) |
+| Datasets | `rtlbench/datasets/` | verilog-eval v2 spec-to-rtl (156 problems), RTLLM v2.x (46 of 50 designs); both read only in place |
 | Prompts | `prompts/*.yaml` (templates), `prompts/*.jsonl` (pre-rendered) | `verilog_eval`, `code_only`, `agent` (AtomRTL's) |
 | Models | `configs/models.yaml`, `rtlbench/backends/` | HF autoregressive (Qwen2.5-Coder), HF diffusion (Dream, Dream-Coder, DiffuCoder), Ollama (Devstral) |
 | Flows | `rtlbench/flows/` | `oneshot` |
@@ -33,6 +33,8 @@ python -m rtlbench run configs/experiments/smoke.yaml       # 3 problems: checks
 python -m rtlbench score runs/smoke
 ```
 
+- RTLLM (optional): `git clone https://github.com/hkust-zhiyao/RTLLM.git ../RTLLM` (or `RTLLM_DIR`); main is v2.1,
+  `git -C ../RTLLM checkout 9d5f61a` gives v2.0. Runs record the dataset commit (`dataset_commit` in run.json).
 - The results use NVlabs verilog-eval main plus one commit that fixes Prob099's testbench port names and prompt
   (branch above); upstream main gives the same numbers except on Prob099.
 - `scripts/setup_env.sh` is safe to rerun. `PYTHON=/path/to/python3.12 scripts/setup_env.sh` picks the interpreter.
@@ -65,6 +67,25 @@ python -m rtlbench report runs/head_to_head --overlap [--grid] [--out report.md]
 python -m rtlbench prompt code_only --problem Prob001_zero
 ```
 
+## RTLLM
+
+`dataset: {name: rtllm}` loads RTLLM's 50 designs in the order of its own `auto_run.py` (`rtlbench/datasets/rtllm.py`).
+The prompt is the design description (task, module name, ports); use the `code_only_top` prompt, which names each
+design's module instead of `TopModule` (for verilog-eval it renders exactly like `code_only`). Simulation follows
+RTLLM's VCS makefiles on Icarus 12: a `` `timescale 1ns/1ns `` header (VCS `-timescale=1ns/1ns`), the testbench's data
+files copied next to it, and pass = the testbench prints "Your Design Passed" (the official script accepts any
+"pass" in the output). The module the testbench instantiates is the one named in the description, which differs
+from the folder or file name for some designs (e.g. `multi_pipe_4bit`, `adder_pipe_64bit`).
+
+All 46 included references pass their testbenches, the Yosys path and the port gate (`tests/test_rtllm.py`). Four are
+excluded by default (`dataset: {name: rtllm, include_unsupported: true}` keeps them) because Icarus 12 cannot run them
+faithfully: `radix2_div` (its reference fails its own testbench under Icarus, 3/8), `clkgenerator` (testbench race:
+it samples `clk` in the time step the design toggles it), `ring_counter` (whole-array assignment) and `asyn_fifo`
+(`break`). `freq_divbyeven` compiles with `-g2005-sv` because its testbench names an instance `checker`.
+
+RTLLM designs are longer than verilog-eval's: references are median 311 DiffuCoder tokens (max 1,697); a 768-token
+canvas fits 40 of 46 and 1,024 fits 43 (`configs/experiments/rtllm_baseline.yaml` uses 1,024).
+
 ## Synthesis checks, port gate and reward
 
 When Yosys is on PATH (`source env.sh`), scoring also runs, per sample (`rtlbench/validate/synth.py`, `reward.py`):
@@ -74,7 +95,8 @@ When Yosys is on PATH (`source env.sh`), scoring also runs, per sample (`rtlbenc
   `check`) | `yosys_error` | `timeout`; `synth_ok` = `ok`. The always_comb attribute is removed before `proc` so
   a latch there is reported like any other instead of aborting Yosys.
 - **Port gate**: the top module's ports (names, directions, widths) must equal the reference's, and every output bit
-  must be driven. An empty stub with the right header fails.
+  the reference drives must be driven. An empty stub with the right header fails. For a design Yosys cannot
+  synthesize, the ports come from an interface-only read (`read_verilog -lib`).
 - **Reward**: R = 0.15 syntax + 0.15 synth + 0.70 func, all gated on the port gate, synth and func gated on syntax.
 
 The failure category stays the simulation-based one, so pass rates are unchanged; summaries add Yosys counts and

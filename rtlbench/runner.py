@@ -23,6 +23,7 @@ import time
 from pathlib import Path
 
 from rtlbench.backends import load_backend, model_registry
+from rtlbench.datasets import dataset_commit
 from rtlbench.experiment import ROOT, SEED_STRIDE, Experiment, Run
 from rtlbench.flows import get_flow
 from rtlbench.prompts import Prompt
@@ -73,7 +74,7 @@ def manifest(exp: Experiment, run: Run, prompt: Prompt) -> dict:
     return {"experiment": exp.name, "run": run.id, "model": run.model, "model_spec": model_registry()[run.model],
             "backend": run.backend, "flow": exp.flow, "prompt": prompt.name, "prompt_sha256": prompt.sha256,
             "dataset": exp.dataset, "params": run.params, "swept": run.swept, "samples": exp.samples,
-            "seed": exp.seed}
+            "seed": exp.seed, "dataset_commit": dataset_commit(exp.dataset["name"], exp.dataset.get("path"))}
 
 
 def write_manifest(exp: Experiment, run: Run, prompt: Prompt):
@@ -84,7 +85,7 @@ def write_manifest(exp: Experiment, run: Run, prompt: Prompt):
     f = d / "run.json"
     if f.exists():
         old = json.loads(f.read_text())
-        keys = [k for k in m if old.get(k) != m[k]]
+        keys = [k for k in m if k in old and old[k] != m[k]]  # keys newer than the run.json are not compared
         if keys:
             raise SystemExit(f"{f} has different {keys} than this config: use a new experiment name "
                              f"(or delete the run) instead of mixing settings in one run")

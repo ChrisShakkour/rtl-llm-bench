@@ -18,4 +18,24 @@ def load_dataset(name: str, **kwargs) -> list[Problem]:
     if name == "verilog_eval":
         from rtlbench.datasets.verilog_eval import load
         return load(**kwargs)
+    if name == "rtllm":
+        from rtlbench.datasets.rtllm import load
+        return load(**kwargs)
     raise ValueError(f"unknown dataset {name!r}")
+
+
+def dataset_commit(name: str, path: str | None = None) -> str | None:
+    """Git commit of the dataset checkout (None if it is not a git repository)."""
+    import subprocess
+    if name == "verilog_eval":
+        from rtlbench.datasets.verilog_eval import default_dir
+    elif name == "rtllm":
+        from rtlbench.datasets.rtllm import default_dir
+    else:
+        return None
+    d = Path(path) if path else default_dir()
+    try:
+        return subprocess.run(["git", "-C", str(d), "rev-parse", "HEAD"], capture_output=True, text=True,
+                              check=True).stdout.strip() or None
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None

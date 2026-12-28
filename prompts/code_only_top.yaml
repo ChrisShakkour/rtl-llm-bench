@@ -1,0 +1,7 @@
+# code_only with the top module's name instead of the literal TopModule, for datasets whose modules have their own
+# names (RTLLM). For verilog-eval (top = TopModule) it renders exactly the same text as code_only.
+system: You are a Verilog RTL designer that only writes code using correct Verilog syntax.
+user: |-
+  {spec_rstrip}
+
+  Reply with only the complete Verilog code for {top} in a single ```verilog code block. Do not include any explanation, testbench or example usage.

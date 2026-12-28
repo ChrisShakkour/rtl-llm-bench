@@ -1,0 +1,13 @@
+# RTLLM baselines (46 designs Icarus 12 can run; see rtlbench/datasets/rtllm.py). RTLLM references are longer
+# than verilog-eval's (DiffuCoder tokens: median 311, 768 fits 40/46, 1024 fits 43/46), so the diffusion canvas is
+# 1024 at one token per step. code_only_top names each design's module instead of TopModule.
+name: rtllm_baseline
+dataset: {name: rtllm}
+flow: oneshot
+prompts: [code_only_top]
+models: [qwen-coder, diffucoder, diffucoder-instruct]
+samples: 1
+seed: 0
+params: {max_new_tokens: 1024, temperature: 0.1, top_p: 0.95}
+backend_params:
+  hf_diffusion: {alg: entropy, alg_temp: 0.0, eos_penalty: 0.0}

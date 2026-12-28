@@ -189,6 +189,23 @@ Full 156 problems at batch 8 (sorted by prompt length): **41 passed** (batch 1: 
   (`results/batch_bench/sanity.json`), and accuracy is unchanged.
 - The per-row top-p filter costs about 16% of the time at batch 8.
 
+Same test at the 256-token canvas (`configs/experiments/batch_bench_256.yaml`, 256 steps; `results/batch_bench_256/`;
+2026-12-28):
+
+| Case | s per sample | vs batch 1 |
+|---|---|---|
+| batch 1 | 13.3 | 1.00x |
+| batch 2 | 12.4 | 1.07x |
+| batch 4 | 11.0 | 1.21x |
+| batch 8 | 11.3 | 1.18x |
+| batch 16 | 10.9 | 1.22x |
+| 8 samples of one prompt | 10.5 | 1.27x |
+| batch 8, no top-p | 10.1 | 1.32x |
+
+Full 156 at batch 8: 38 passed (batch 1 at 256: 40; the 38 are a subset), 1,954 s in total against 2,315 s (1.18x).
+Together with the shorter canvas that is 12.5 s per sample against 82 s for 768 tokens at batch 1 (about 6.5x),
+at the same accuracy. The shorter sequence still keeps an A100 nearly busy, so batching tops out around 1.2-1.3x.
+
 ### Head-to-head: Dream-Coder vs Qwen2.5-Coder-7B-Instruct (code_only prompt, 2026-12-10)
 
 Same prompts (identical token ids for all 156: both use Qwen's chat template), max 768 new tokens, T=0.1,

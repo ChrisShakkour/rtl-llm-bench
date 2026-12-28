@@ -1,0 +1,11 @@
+{
+  "short": "Prob001_zero",
+  "long": "Prob154_fsm_ps2data",
+  "short_tokens": 104,
+  "long_tokens": 1199,
+  "identical": false,
+  "similarity": 0.987,
+  "alone": "Here is the code to solve this problem: \n```verilog\nmodule TopModule (output zero);\n  assign zero = 0;\nendmodule\n```",
+  "in_batch": "Here is the code to solve this problem: \n```verilog\nmodule TopModule(output zero);\nassign zero = 0;\nendmodule\n```",
+  "long_in_batch": "The Verilog code for TopModule is not provided above."
+}

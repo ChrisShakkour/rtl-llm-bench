@@ -7,9 +7,10 @@ Same flow as AtomRTL's `eda.simulate` (iverilog -g2012, then vvp -n): pass means
 import os
 import re
 import shutil
-import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from rtlbench.validate.proc import run as _run
 
 MISMATCH_RE = re.compile(r"Mismatches:\s*(\d+)\s+in\s+(\d+)\s+samples")
 
@@ -28,15 +29,6 @@ class SimResult:
     mismatches: int | None = None
     samples: int | None = None
     log: list[str] = field(default_factory=list)  # "$ cmd -> exit N" + output, per command
-
-
-def _run(cmd: list[str], cwd: Path, timeout: float) -> tuple[int | None, str]:
-    try:
-        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
-        return p.returncode, p.stdout + p.stderr
-    except subprocess.TimeoutExpired as e:
-        out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-        return None, out
 
 
 def simulate(test: Path, ref: Path, sources: list[Path], cwd: Path, timeout: float = 60) -> SimResult:

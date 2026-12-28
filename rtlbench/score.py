@@ -81,6 +81,18 @@ def score_run(run: Path, force: bool = False, jobs: int = 8, timeout: float = 60
         "median_gen_s": round(statistics.median(secs), 1) if secs else None,
         "total_gen_h": round(sum(secs) / 3600, 2) if secs else None,
     }
+    checked = [r for r in rows if r.get("synth")]
+    if checked:  # Yosys checks (rtlbench.validate.synth) ran
+        st = Counter(r["synth"]["status"] for r in checked)
+        passed = [r for r in checked if r["status"] == "pass"]
+        summary["synth"] = {
+            "checked": len(checked), **{k: st[k] for k in ("ok", "latch", "check", "yosys_error", "timeout")},
+            "port_gate_ok": sum(bool(r["port_gate"] and r["port_gate"]["ok"]) for r in checked),
+            "undriven_outputs": sum(bool(r["port_gate"] and r["port_gate"]["undriven"]) for r in checked),
+            "pass_with_latch": sum(r["synth"]["status"] == "latch" for r in passed),
+            "pass_gate_fail": sum(not (r["port_gate"] and r["port_gate"]["ok"]) for r in passed),
+        }
+        summary["mean_reward"] = round(statistics.mean(r["reward"]["R"] for r in rows if r.get("reward")), 4)
     (run / "summary.json").write_text(json.dumps(summary, indent=2))
     (run / "summary.md").write_text(summary_md(summary))
     return summary
@@ -98,6 +110,12 @@ def summary_md(s: dict) -> str:
         lines.append(f"| syntax kinds | {', '.join(f'{k} {v}' for k, v in s['syntax_kinds'].items())} |")
     lines += [f"| Hit the token limit | {s['truncated']} |", f"| Avg output tokens | {s['avg_output_tokens']} |",
               f"| Median generation time | {s['median_gen_s']} s |"]
+    if y := s.get("synth"):
+        lines += [f"| Yosys checked | {y['checked']} (ok {y['ok']}, latch {y['latch']}, check problems {y['check']}, "
+                  f"Yosys error {y['yosys_error']}, timeout {y['timeout']}) |",
+                  f"| Port gate ok | {y['port_gate_ok']} (undriven outputs {y['undriven_outputs']}) |",
+                  f"| Passing designs with a latch / failing the gate | {y['pass_with_latch']} / {y['pass_gate_fail']} |",
+                  f"| Mean reward (0.15 syntax + 0.15 synth + 0.70 func, gated) | {s['mean_reward']} |"]
     return "\n".join(lines) + "\n"
 
 

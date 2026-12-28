@@ -1,4 +1,5 @@
-"""Validation: extract the design from a reply, simulate it against the testbench, classify failures."""
+"""Validation: extract the design from a reply, simulate it against the testbench, classify failures, and
+(when Yosys is available) check synthesizability, latches and the port signature, and compute the reward."""
 
 import json
 from pathlib import Path
@@ -6,6 +7,8 @@ from pathlib import Path
 from rtlbench.datasets import Problem
 from rtlbench.validate.classify import CATEGORIES, classify
 from rtlbench.validate.extract import extract_code
+from rtlbench.validate import synth
+from rtlbench.validate.reward import reward_terms
 from rtlbench.validate.sim import simulate
 
 __all__ = ["CATEGORIES", "classify", "extract_code", "simulate", "validate_sample"]
@@ -28,5 +31,12 @@ def validate_sample(sample_dir: Path, problem: Problem, timeout: float = 60) -> 
         res = {"status": sim.status, "mismatches": sim.mismatches, "samples": sim.samples}
     category, detail = classify(res["status"], log, code or "", design, res.get("mismatches"), res.get("samples"))
     res |= {"category": category, "detail": detail}
+    if synth.available():
+        s = gate = None
+        if code is not None:
+            s = synth.check([Path(design)], problem.top, sample_dir)
+            gate = synth.port_gate(s, synth.ref_ports(problem.ref))
+        res |= {"synth": s, "port_gate": gate,
+                "reward": reward_terms(res["status"], s and s["synth_ok"], gate and gate["ok"])}
     (sample_dir / "validation.json").write_text(json.dumps(res, indent=2))
     return res

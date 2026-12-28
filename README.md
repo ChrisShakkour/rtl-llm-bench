@@ -13,7 +13,7 @@ dataset ─▶ prompt ─▶ model backend ─▶ flow ─▶ extract code ─�
 | Prompts | `prompts/*.yaml` (templates), `prompts/*.jsonl` (pre-rendered) | `verilog_eval`, `code_only`, `agent` (AtomRTL's) |
 | Models | `configs/models.yaml`, `rtlbench/backends/` | HF autoregressive (Qwen2.5-Coder), HF diffusion (Dream, Dream-Coder, DiffuCoder), Ollama (Devstral) |
 | Flows | `rtlbench/flows/` | `oneshot` |
-| Validation | `rtlbench/validate/` | AtomRTL's extraction + Icarus simulation (`iverilog -g2012`), failure categories |
+| Validation | `rtlbench/validate/` | AtomRTL's extraction + Icarus simulation (`iverilog -g2012`), failure categories; Yosys synthesizability / latch check, port-signature gate, DiffuRTL reward |
 | Metrics | `rtlbench/score.py`, `rtlbench/report.py` | pass@k, failure categories, tokens, time; pairwise overlap, per-problem grid |
 
 ## Setup
@@ -63,6 +63,31 @@ python -m rtlbench report runs/head_to_head --overlap [--grid] [--out report.md]
 
 # inspect a prompt
 python -m rtlbench prompt code_only --problem Prob001_zero
+```
+
+## Synthesis checks, port gate and reward
+
+When Yosys is on PATH (`source env.sh`), scoring also runs, per sample (`rtlbench/validate/synth.py`, `reward.py`):
+
+- **Yosys check** (DiffuRTL v2 `check.ys`): `read_verilog -sv; hierarchy -check -top TopModule; proc`, count
+  `$dlatch/$adlatch/$dlatchsr` cells, `opt; check; stat`. Status `ok` | `latch` | `check` (problems reported by
+  `check`) | `yosys_error` | `timeout`; `synth_ok` = `ok`. The always_comb attribute is removed before `proc` so
+  a latch there is reported like any other instead of aborting Yosys.
+- **Port gate**: the top module's ports (names, directions, widths) must equal the reference's, and every output bit
+  must be driven. An empty stub with the right header fails.
+- **Reward**: R = 0.15 syntax + 0.15 synth + 0.70 func, all gated on the port gate, synth and func gated on syntax.
+
+The failure category stays the simulation-based one, so pass rates are unchanged; summaries add Yosys counts and
+the mean reward. On the 156 verilog-eval references: all pass the port gate, 148 are `ok` and 8 have latches (the 2
+latch problems, Prob028 and Prob145, and 6 FSMs whose `case` on a 3-bit state has no `default`), so `synth_ok` is
+stricter than the testbenches. Known limit: Yosys's own Verilog frontend misses some SystemVerilog Icarus accepts
+(e.g. `return` in a function); such a design gets `yosys_error`, fails the gate and gets R = 0 (1 of ~600 compiled
+samples in four runs).
+
+Tests for the EDA layer (TC-01 timeouts, TC-02 latch detection, TC-03 port gate; about 10 s):
+
+```bash
+source env.sh && python -m pytest -q tests
 ```
 
 ## Experiment configs

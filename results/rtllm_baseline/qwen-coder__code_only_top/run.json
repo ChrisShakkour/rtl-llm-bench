@@ -1,0 +1,28 @@
+{
+  "experiment": "rtllm_baseline",
+  "run": "qwen-coder__code_only_top",
+  "model": "qwen-coder",
+  "model_spec": {
+    "backend": "hf_ar",
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242"
+  },
+  "backend": "hf_ar",
+  "flow": "oneshot",
+  "prompt": "code_only_top",
+  "prompt_sha256": "e03083e40de3a709",
+  "dataset": {
+    "name": "rtllm"
+  },
+  "params": {
+    "max_new_tokens": 1024,
+    "temperature": 0.1,
+    "top_p": 0.95
+  },
+  "swept": {},
+  "samples": 1,
+  "seed": 0,
+  "dataset_commit": "9d5f61ac11736462843ee1a2947181d1ad484f40",
+  "created": "2026-12-29 00:49:18",
+  "git_commit": "253d732e25f8d6a403ee898f357651896af3990d"
+}

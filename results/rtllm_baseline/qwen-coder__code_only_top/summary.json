@@ -1,0 +1,67 @@
+{
+  "run": "qwen-coder__code_only_top",
+  "model": "qwen-coder",
+  "prompt": "code_only_top",
+  "params": {
+    "max_new_tokens": 1024,
+    "temperature": 0.1,
+    "top_p": 0.95
+  },
+  "problems": 45,
+  "samples": 45,
+  "pass@1": 0.4667,
+  "passed_any": [
+    "ROM",
+    "adder_16bit",
+    "adder_8bit",
+    "calendar",
+    "comparator_3bit",
+    "counter_12",
+    "div_16bit",
+    "edge_detect",
+    "fixed_point_adder",
+    "fixed_point_substractor",
+    "freq_div",
+    "multi_16bit",
+    "multi_8bit",
+    "multi_booth_8bit",
+    "pe",
+    "right_shifter",
+    "square_wave",
+    "sub_64bit",
+    "synchronizer",
+    "up_down_counter",
+    "width_8to16"
+  ],
+  "pass_samples": 21,
+  "categories": {
+    "pass": 21,
+    "logic": 14,
+    "syntax": 1,
+    "wire_in_always": 1,
+    "redeclared": 0,
+    "other_semantic": 6,
+    "unfinished": 1,
+    "sim_timeout": 1
+  },
+  "syntax_kinds": {
+    "other syntax": 1
+  },
+  "truncated": 2,
+  "avg_output_tokens": 307.2,
+  "median_gen_s": 6.8,
+  "total_gen_h": 0.16,
+  "synth": {
+    "checked": 44,
+    "ok": 40,
+    "latch": 0,
+    "check": 1,
+    "yosys_error": 3,
+    "timeout": 0,
+    "port_gate_ok": 39,
+    "undriven_outputs": 0,
+    "pass_with_latch": 0,
+    "pass_gate_fail": 2
+  },
+  "mean_reward": 0.5189
+}

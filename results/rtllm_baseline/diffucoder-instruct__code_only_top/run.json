@@ -1,0 +1,31 @@
+{
+  "experiment": "rtllm_baseline",
+  "run": "diffucoder-instruct__code_only_top",
+  "model": "diffucoder-instruct",
+  "model_spec": {
+    "backend": "hf_diffusion",
+    "repo": "apple/DiffuCoder-7B-Instruct",
+    "revision": "4fdd4580064ca5d11808069ce78f88d068753c96"
+  },
+  "backend": "hf_diffusion",
+  "flow": "oneshot",
+  "prompt": "code_only_top",
+  "prompt_sha256": "e03083e40de3a709",
+  "dataset": {
+    "name": "rtllm"
+  },
+  "params": {
+    "max_new_tokens": 1024,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "swept": {},
+  "samples": 1,
+  "seed": 0,
+  "dataset_commit": "9d5f61ac11736462843ee1a2947181d1ad484f40",
+  "created": "2026-12-29 01:20:49",
+  "git_commit": "253d732e25f8d6a403ee898f357651896af3990d"
+}

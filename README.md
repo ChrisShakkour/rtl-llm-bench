@@ -206,6 +206,24 @@ Runs before the package (2026-12-09 to 12-11) are imported into `runs/legacy/` a
 (`scripts/import_legacy.py`); rescoring them with `rtlbench` reproduces every pass list and failure category
 exactly. Their prompts are byte-identical to the current templates.
 
+### RTLLM v2.0 baselines (45 designs, code_only_top, 1,024 tokens, T=0.1, top-p 0.95, seed 0; 2026-12-29)
+
+`configs/experiments/rtllm_baseline.yaml`, RTLLM 9d5f61a (v2.0); diffusion at one token per step.
+
+| Model | Pass@1 | Logic | Build errors | Unfinished | Truncated | Synth OK | Port gate OK | Mean reward | Avg tok | Median s (A100) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-Coder-7B-Instruct | **21/45 (46.7%)** | 14 | 8 | 1 | 2 | 40 | 39 | **0.52** | 307 | 6.8 |
+| DiffuCoder-7B-cpGRPO | 17/45 (37.8%) | 18 | 9 | 0 | 0 | 38 | 36 | 0.43 | 174 | 140 |
+| DiffuCoder-7B-Instruct | 9/45 (20.0%) | 11 | 18 | 6 | 3 | 23 | 26 | 0.26 | 364 | 136 |
+
+Passed by category (Arithmetic 18 / Miscellaneous 18 / Control 5 / Memory 4): Qwen 10/8/2/1, cpGRPO 7/7/2/1,
+Instruct 4/4/1/0.
+
+- On RTLLM, cpGRPO trails Qwen by 4 designs (8.9 points); on verilog-eval at the 256 canvas the two were within one problem.
+- The two models pass different designs: cpGRPO passes 2 that Qwen fails and Qwen passes 6 that cpGRPO fails (23 of 45 passed by at least one).
+- cpGRPO's failures are mostly logic errors (18), with no truncation at 1,024 tokens. Most of Instruct's failures are build errors, unfinished code or truncation.
+- cpGRPO and Qwen each have 2 designs that pass the testbench but fail the port gate.
+
 ### All full runs (156 problems each)
 
 | Model | Prompt | Tokens / T | Pass | Logic | Syntax | Wire in always | Redecl. | Other sem. | Unfinished | Sim timeout | Avg tok | Median s (A100) |

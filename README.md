@@ -202,6 +202,11 @@ revision, prompt hash), `summary.json`/`summary.md`, `samples.jsonl` (each reply
 validation status and failure category, tokens, time, GPU) and a `report.md` per experiment. `runs/` is the
 local working copy and is not committed.
 
+All published runs carry the Yosys check, port gate and reward (`summary.json` `synth`, `mean_reward`). Runs made
+before those checks were rescored on 2026-12-29; no sample's simulation status or failure category changed
+(3,701 samples in 33 runs). Mean reward on verilog-eval: Qwen2.5-Coder 0.42, DiffuCoder cpGRPO 0.40 (768 tokens;
+0.40 at 256), DiffuCoder Instruct 0.22 (0.20 at 256), Dream-Coder 0.17 (code_only, 768 tokens).
+
 Runs before the package (2026-12-09 to 12-11) are imported into `runs/legacy/` and `runs/legacy_sweep/`
 (`scripts/import_legacy.py`); rescoring them with `rtlbench` reproduces every pass list and failure category
 exactly. Their prompts are byte-identical to the current templates.

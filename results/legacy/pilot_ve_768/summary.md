@@ -18,3 +18,7 @@ model `dreamcoder`, prompt `verilog_eval`, settings `{'max_new_tokens': 768, 'te
 | Hit the token limit | 0 |
 | Avg output tokens | 435.2 |
 | Median generation time | 199.0 s |
+| Yosys checked | 5 (ok 4, latch 0, check problems 0, Yosys error 1, timeout 0) |
+| Port gate ok | 4 (undriven outputs 0) |
+| Passing designs with a latch / failing the gate | 0 / 0 |
+| Mean reward (0.15 syntax + 0.15 synth + 0.70 func, gated) | 0.6 |

@@ -34,5 +34,18 @@
   "truncated": 0,
   "avg_output_tokens": 435.2,
   "median_gen_s": 199.0,
-  "total_gen_h": 0.28
+  "total_gen_h": 0.28,
+  "synth": {
+    "checked": 5,
+    "ok": 4,
+    "latch": 0,
+    "check": 0,
+    "yosys_error": 1,
+    "timeout": 0,
+    "port_gate_ok": 4,
+    "undriven_outputs": 0,
+    "pass_with_latch": 0,
+    "pass_gate_fail": 0
+  },
+  "mean_reward": 0.6
 }

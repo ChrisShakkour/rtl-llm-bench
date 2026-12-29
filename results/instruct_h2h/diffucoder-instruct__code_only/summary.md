@@ -19,3 +19,7 @@ model `diffucoder-instruct`, prompt `code_only`, settings `{'max_new_tokens': 76
 | Hit the token limit | 9 |
 | Avg output tokens | 276.5 |
 | Median generation time | 78.0 s |
+| Yosys checked | 135 (ok 67, latch 6, check problems 11, Yosys error 51, timeout 0) |
+| Port gate ok | 75 (undriven outputs 8) |
+| Passing designs with a latch / failing the gate | 0 / 0 |
+| Mean reward (0.15 syntax + 0.15 synth + 0.70 func, gated) | 0.2189 |

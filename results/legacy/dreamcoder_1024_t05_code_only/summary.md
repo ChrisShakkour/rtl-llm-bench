@@ -19,3 +19,7 @@ model `dreamcoder`, prompt `code_only`, settings `{'max_new_tokens': 1024, 'temp
 | Hit the token limit | 4 |
 | Avg output tokens | 127.9 |
 | Median generation time | 136.2 s |
+| Yosys checked | 124 (ok 43, latch 1, check problems 6, Yosys error 74, timeout 0) |
+| Port gate ok | 36 (undriven outputs 9) |
+| Passing designs with a latch / failing the gate | 0 / 0 |
+| Mean reward (0.15 syntax + 0.15 synth + 0.70 func, gated) | 0.1263 |

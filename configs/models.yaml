@@ -14,6 +14,10 @@ diffucoder-instruct:  # Instruct only, without cpGRPO's reinforcement-learning s
   backend: hf_diffusion
   repo: apple/DiffuCoder-7B-Instruct
   revision: 4fdd4580064ca5d11808069ce78f88d068753c96
+diffucoder-base:  # pretrained only (no instruction tuning); used for contamination probing
+  backend: hf_diffusion
+  repo: apple/DiffuCoder-7B-Base
+  revision: a2c33054cbe99b9ab7af074f09b1d13943157ff1
 dream:
   backend: hf_diffusion
   repo: Dream-org/Dream-v0-Instruct-7B
@@ -24,6 +28,10 @@ qwen-coder:  # the model family Dream-Coder and DiffuCoder were adapted from
   backend: hf_ar
   repo: Qwen/Qwen2.5-Coder-7B-Instruct
   revision: c03e6d358207e414f1eca0bb1891e29f1db0e242
+qwen-coder-base:  # pretrained only; DiffuCoder's starting point; used for contamination probing
+  backend: hf_ar
+  repo: Qwen/Qwen2.5-Coder-7B
+  revision: 0396a76181e127dfc13e5c5ec48a8cee09938b02
 devstral:
   backend: ollama
   model: devstral-small-2

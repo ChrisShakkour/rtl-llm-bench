@@ -1,0 +1,157 @@
+{
+ "diffucoder-base": {
+  "metric": "minkpp20",
+  "quantile": 0.95,
+  "threshold": -0.06703901608752198,
+  "by_set": {
+   "cvdp": {
+    "n": 95,
+    "flagged": 5,
+    "auroc": 0.5,
+    "median": -0.20785405822098255,
+    "ids": [
+     "cvdp_copilot_cdc_pulse_synchronizer_0013:rtl/cdc_pulse_synchronizer.sv",
+     "cvdp_copilot_cont_adder_0045:rtl/cont_adder.sv",
+     "cvdp_copilot_elevator_control_0009:rtl/floor_to_seven_segment.sv",
+     "cvdp_copilot_generic_nbit_counter_0039:rtl/generic_counter.sv",
+     "cvdp_copilot_sigma_delta_audio_0007:rtl/sigma_delta_audio.sv"
+    ]
+   },
+   "rtllm": {
+    "n": 45,
+    "flagged": 3,
+    "auroc": 0.43508771929824563,
+    "median": -0.2758023134083487,
+    "ids": [
+     "comparator_3bit",
+     "div_16bit",
+     "up_down_counter"
+    ]
+   },
+   "verilog_eval": {
+    "n": 156,
+    "flagged": 3,
+    "auroc": 0.31201079622132255,
+    "median": -0.36120170847668,
+    "ids": [
+     "Prob072_thermostat",
+     "Prob079_fsm3onehot",
+     "Prob087_gates"
+    ]
+   }
+  },
+  "window": {
+   "metric": "minkpp20_w",
+   "quantile": 0.95,
+   "threshold": -0.0355569241304273,
+   "by_set": {
+    "cvdp": {
+     "n": 95,
+     "flagged": 5,
+     "auroc": 0.5,
+     "median": -0.2404538447086592,
+     "ids": [
+      "cvdp_copilot_aes_key_expansion_0001:rtl/key_expansion_128aes.sv",
+      "cvdp_copilot_gcd_0015:rtl/gcd_top.sv",
+      "cvdp_copilot_image_rotate_0014:rtl/image_rotate.sv",
+      "cvdp_copilot_image_rotate_0015:rtl/image_rotate.sv",
+      "cvdp_copilot_perceptron_0006:rtl/perceptron_gates.sv"
+     ]
+    },
+    "rtllm": {
+     "n": 45,
+     "flagged": 2,
+     "auroc": 0.4392982456140351,
+     "median": -0.34263077573576506,
+     "ids": [
+      "comparator_3bit",
+      "up_down_counter"
+     ]
+    },
+    "verilog_eval": {
+     "n": 156,
+     "flagged": 0,
+     "auroc": 0.39925775978407557,
+     "median": -0.3194897259216911,
+     "ids": []
+    }
+   }
+  }
+ },
+ "qwen-coder-base": {
+  "metric": "minkpp20",
+  "quantile": 0.95,
+  "threshold": -0.42229529319813813,
+  "by_set": {
+   "cvdp": {
+    "n": 95,
+    "flagged": 5,
+    "auroc": 0.5,
+    "median": -0.7481881030749907,
+    "ids": [
+     "cvdp_copilot_8x3_priority_encoder_0013:rtl/priority_encoder.v",
+     "cvdp_copilot_binary_to_BCD_0036:rtl/binary_to_bcd.sv",
+     "cvdp_copilot_cont_adder_0045:rtl/cont_adder.sv",
+     "cvdp_copilot_elevator_control_0033:rtl/floor_to_seven_segment.sv",
+     "cvdp_copilot_hamming_code_tx_and_rx_0009:rtl/hamming_tx.sv"
+    ]
+   },
+   "rtllm": {
+    "n": 45,
+    "flagged": 3,
+    "auroc": 0.3642105263157895,
+    "median": -0.8970305425600407,
+    "ids": [
+     "adder_8bit",
+     "barrel_shifter",
+     "comparator_3bit"
+    ]
+   },
+   "verilog_eval": {
+    "n": 156,
+    "flagged": 0,
+    "auroc": 0.11889338731443995,
+    "median": -1.3153643754383186,
+    "ids": []
+   }
+  },
+  "window": {
+   "metric": "minkpp20_w",
+   "quantile": 0.95,
+   "threshold": -0.573139997646929,
+   "by_set": {
+    "cvdp": {
+     "n": 95,
+     "flagged": 5,
+     "auroc": 0.5,
+     "median": -1.11990383752765,
+     "ids": [
+      "cvdp_copilot_8x3_priority_encoder_0013:rtl/priority_encoder.v",
+      "cvdp_copilot_IIR_filter_0019:rtl/iir_filter.sv",
+      "cvdp_copilot_Serial_Line_Converter_0011:rtl/serial_line_code_converter.sv",
+      "cvdp_copilot_barrel_shifter_0037:rtl/barrel_shifter_8bit.sv",
+      "cvdp_copilot_hamming_code_tx_and_rx_0009:rtl/hamming_tx.sv"
+     ]
+    },
+    "rtllm": {
+     "n": 45,
+     "flagged": 3,
+     "auroc": 0.504093567251462,
+     "median": -1.079407695394296,
+     "ids": [
+      "adder_8bit",
+      "calendar",
+      "comparator_3bit"
+     ]
+    },
+    "verilog_eval": {
+     "n": 156,
+     "flagged": 0,
+     "auroc": 0.3225371120107962,
+     "median": -1.3627473412081599,
+     "ids": []
+    }
+   }
+  }
+ }
+}

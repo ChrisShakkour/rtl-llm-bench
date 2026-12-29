@@ -1,0 +1,10 @@
+{
+ "model": "qwen-coder-base",
+ "repo": "Qwen/Qwen2.5-Coder-7B",
+ "revision": "0396a76181e127dfc13e5c5ec48a8cee09938b02",
+ "rounds": 4,
+ "groups": 8,
+ "max_tokens": 2048,
+ "n": 296,
+ "seconds": 62
+}

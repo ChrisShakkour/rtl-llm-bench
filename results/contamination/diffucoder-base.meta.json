@@ -1,0 +1,10 @@
+{
+ "model": "diffucoder-base",
+ "repo": "apple/DiffuCoder-7B-Base",
+ "revision": "a2c33054cbe99b9ab7af074f09b1d13943157ff1",
+ "rounds": 4,
+ "groups": 8,
+ "max_tokens": 2048,
+ "n": 296,
+ "seconds": 321
+}

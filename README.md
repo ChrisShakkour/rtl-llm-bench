@@ -229,6 +229,31 @@ Instruct 4/4/1/0.
 - cpGRPO's failures are mostly logic errors (18), with no truncation at 1,024 tokens. Most of Instruct's failures are build errors, unfinished code or truncation.
 - cpGRPO and Qwen each have 2 designs that pass the testbench but fail the port gate.
 
+### Contamination probe: Min-K% / Min-K%++ on the references (both base models; 2026-12-29)
+
+`scripts/contamination.py` and `rtlbench/contamination.py`; results are in `results/contamination/`. Each reference design is scored by
+Qwen2.5-Coder-7B (base, left-to-right likelihood) and DiffuCoder-7B-Base (masked pseudo-likelihood: every token
+masked 4 times with ~1/8 of the design, bidirectional context). Min-K%++ (k=20) is the mean of the lowest 20%
+normalized token log-probs; higher means more familiar. The **control** is 95 RTL modules no model can have
+seen: the complete input modules of CVDP's code-modification and lint problems, first published in 2025. A
+reference is flagged when it scores above the control's 95th percentile, so about 5% of unseen designs would be
+flagged by chance. AUROC is the probability that a reference scores above a control module (0.5 = indistinguishable).
+
+| Probe model | Benchmark | AUROC | AUROC, first 128 tokens | Flagged |
+|---|---|---|---|---|
+| Qwen2.5-Coder-7B | verilog-eval (156) | 0.12 | 0.32 | 0 |
+| Qwen2.5-Coder-7B | RTLLM v2.0 (45) | 0.36 | 0.50 | 3 (adder_8bit, barrel_shifter, comparator_3bit) |
+| DiffuCoder-7B-Base | verilog-eval (156) | 0.31 | 0.40 | 3 (Prob072, Prob079, Prob087) |
+| DiffuCoder-7B-Base | RTLLM v2.0 (45) | 0.44 | 0.44 | 3 (comparator_3bit, div_16bit, up_down_counter) |
+
+- Neither base model finds the benchmark references more familiar than unseen RTL: every AUROC is at or below
+  0.5, also over equal-length windows (verilog-eval references are short, median 84 tokens vs 827 for the control).
+- Flag counts (0-7%) are at the 5% expected by chance, and the flagged designs differ between the two models. Removing
+  them changes pass@1 by at most 3.3 points (e.g. RTLLM: Qwen 46.7% -> 45.2%, cpGRPO 37.8% -> 35.7%; see `report.md`).
+- Limits: Min-K% detects memorization of the reference text itself, not of the problem (e.g. other HDLBits
+  solutions seen during training), and CVDP is more SystemVerilog-heavy than the benchmarks. The Perturb set
+  (renamed and reordered tasks, Stage 1) is the complementary test.
+
 ### All full runs (156 problems each)
 
 | Model | Prompt | Tokens / T | Pass | Logic | Syntax | Wire in always | Redecl. | Other sem. | Unfinished | Sim timeout | Avg tok | Median s (A100) |

@@ -1,0 +1,13 @@
+# RTLLM v2.0 at a 512-token diffusion canvas vs the 1,024 baseline (rtllm_baseline), to decide the RTLLM canvas
+# (DiffuRTL v2 Stage 0, decision pending). cpGRPO's longest RTLLM reply at 1,024 was 378 tokens; 36/45 references
+# fit 512. Same settings as rtllm_baseline otherwise, one token per step.
+name: rtllm_canvas512
+dataset: {name: rtllm}
+flow: oneshot
+prompts: [code_only_top]
+models: [diffucoder, diffucoder-instruct]
+samples: 1
+seed: 0
+params: {max_new_tokens: 512, temperature: 0.1, top_p: 0.95}
+backend_params:
+  hf_diffusion: {alg: entropy, alg_temp: 0.0, eos_penalty: 0.0}

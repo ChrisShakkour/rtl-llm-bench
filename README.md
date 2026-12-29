@@ -229,6 +229,21 @@ Instruct 4/4/1/0.
 - cpGRPO's failures are mostly logic errors (18), with no truncation at 1,024 tokens. Most of Instruct's failures are build errors, unfinished code or truncation.
 - cpGRPO and Qwen each have 2 designs that pass the testbench but fail the port gate.
 
+### RTLLM canvas 512 vs 1,024 (DiffuCoder, code_only_top, one token per step, T=0.1, top-p 0.95; 2026-12-29)
+
+`configs/experiments/rtllm_canvas512.yaml`, RTLLM v2.0; the 1,024 rows are `rtllm_baseline`.
+
+| Model | Canvas | Pass@1 | Hit limit | Mean reward | Avg tok | Median s (A100) |
+|---|---|---|---|---|---|---|
+| DiffuCoder-7B-cpGRPO | 1,024 | 17/45 (37.8%) | 0 | 0.43 | 174 | 140 |
+| DiffuCoder-7B-cpGRPO | **512** | 16/45 (35.6%) | 0 | 0.41 | 177 | **43** |
+| DiffuCoder-7B-Instruct | 1,024 | 9/45 (20.0%) | 3 | 0.26 | 364 | 136 |
+| DiffuCoder-7B-Instruct | 512 | 8/45 (17.8%) | 7 | 0.22 | 302 | 41 |
+
+- 512 is 3.2x faster. cpGRPO differs on one design (`width_8to16`, not truncated: the shorter canvas led to a reply missing two assignments); McNemar p = 1.0. No cpGRPO reply hits the 512 limit.
+- Instruct gains 2 and loses 4 designs and hits the limit on 7 replies (3 at 1,024); zero-shot Instruct overruns at any canvas.
+- DiffuRTL v2 now evaluates RTLLM at 512 for diffusion models; fine-tuned models that hit the limit on more than 2% of replies go back to 1,024.
+
 ### Contamination probe: Min-K% / Min-K%++ on the references (both base models; 2026-12-29)
 
 `scripts/contamination.py` and `rtlbench/contamination.py`; results are in `results/contamination/`. Each reference design is scored by

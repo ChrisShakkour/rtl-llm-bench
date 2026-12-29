@@ -1,0 +1,66 @@
+{
+  "run": "diffucoder__code_only_top",
+  "model": "diffucoder",
+  "prompt": "code_only_top",
+  "params": {
+    "max_new_tokens": 512,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 45,
+  "samples": 45,
+  "pass@1": 0.3556,
+  "passed_any": [
+    "adder_8bit",
+    "calendar",
+    "comparator_3bit",
+    "comparator_4bit",
+    "counter_12",
+    "edge_detect",
+    "fixed_point_adder",
+    "fixed_point_substractor",
+    "instr_reg",
+    "multi_booth_8bit",
+    "pe",
+    "right_shifter",
+    "square_wave",
+    "sub_64bit",
+    "synchronizer",
+    "up_down_counter"
+  ],
+  "pass_samples": 16,
+  "categories": {
+    "pass": 16,
+    "logic": 17,
+    "syntax": 3,
+    "wire_in_always": 2,
+    "redeclared": 1,
+    "other_semantic": 5,
+    "unfinished": 0,
+    "sim_timeout": 1
+  },
+  "syntax_kinds": {
+    "block structure": 2,
+    "other syntax": 1
+  },
+  "truncated": 0,
+  "avg_output_tokens": 176.8,
+  "median_gen_s": 43.3,
+  "total_gen_h": 0.58,
+  "synth": {
+    "checked": 45,
+    "ok": 36,
+    "latch": 0,
+    "check": 3,
+    "yosys_error": 6,
+    "timeout": 0,
+    "port_gate_ok": 35,
+    "undriven_outputs": 5,
+    "pass_with_latch": 0,
+    "pass_gate_fail": 2
+  },
+  "mean_reward": 0.4078
+}

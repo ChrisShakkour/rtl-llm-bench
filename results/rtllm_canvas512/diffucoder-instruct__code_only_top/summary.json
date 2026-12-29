@@ -1,0 +1,59 @@
+{
+  "run": "diffucoder-instruct__code_only_top",
+  "model": "diffucoder-instruct",
+  "prompt": "code_only_top",
+  "params": {
+    "max_new_tokens": 512,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "alg": "entropy",
+    "alg_temp": 0.0,
+    "eos_penalty": 0.0
+  },
+  "problems": 45,
+  "samples": 45,
+  "pass@1": 0.1778,
+  "passed_any": [
+    "comparator_3bit",
+    "fixed_point_substractor",
+    "instr_reg",
+    "multi_8bit",
+    "square_wave",
+    "sub_64bit",
+    "up_down_counter",
+    "width_8to16"
+  ],
+  "pass_samples": 8,
+  "categories": {
+    "pass": 8,
+    "logic": 12,
+    "syntax": 6,
+    "wire_in_always": 2,
+    "redeclared": 3,
+    "other_semantic": 8,
+    "unfinished": 6,
+    "sim_timeout": 0
+  },
+  "syntax_kinds": {
+    "block structure": 4,
+    "other syntax": 1,
+    "non-Verilog construct": 1
+  },
+  "truncated": 7,
+  "avg_output_tokens": 302.1,
+  "median_gen_s": 41.3,
+  "total_gen_h": 0.57,
+  "synth": {
+    "checked": 39,
+    "ok": 27,
+    "latch": 0,
+    "check": 2,
+    "yosys_error": 10,
+    "timeout": 0,
+    "port_gate_ok": 25,
+    "undriven_outputs": 2,
+    "pass_with_latch": 0,
+    "pass_gate_fail": 1
+  },
+  "mean_reward": 0.2189
+}

@@ -101,6 +101,13 @@ When Yosys is on PATH (`source env.sh`), scoring also runs, per sample (`rtlbenc
   synthesize, the ports come from an interface-only read (`read_verilog -lib`).
 - **Reward**: R = 0.15 syntax + 0.15 synth + 0.70 func, all gated on the port gate, synth and func gated on syntax.
 
+**Ceiling: 153/156 on verilog-eval.** Three references fail their own testbench under the official rule:
+`Prob082_lfsr32`, `Prob141_count_clock` and `Prob156_review2015_fancytimer`. Their stimulus (200,000 samples) runs
+to the testbench's 1,000,000 ps watchdog, which prints `TIMEOUT` although every sample matches. verilog-eval's own
+`scripts/sv-iv-analyze` scores any `TIMEOUT` line as a failure, and rtlbench does the same so that pass rates stay
+comparable with published verilog-eval results. No design can pass these three under Icarus 12: the highest
+reachable pass@1 is 98.1%.
+
 The failure category stays the simulation-based one, so pass rates are unchanged; summaries add Yosys counts and
 the mean reward. On the 156 verilog-eval references: all pass the port gate, 148 are `ok` and 8 have latches (the 2
 latch problems, Prob028 and Prob145, and 6 FSMs whose `case` on a 3-bit state has no `default`), so `synth_ok` is

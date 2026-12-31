@@ -191,6 +191,7 @@ of mixing settings in one run.
 
 Adding things:
 - **a model**: an entry in `configs/models.yaml` (an existing backend), or a new class in `rtlbench/backends/`.
+- **a fine-tuned LoRA model**: an `hf_*` entry with `adapter: <dir>` (env vars expanded; merged into the pinned base at load), in `configs/models.yaml` or in a local, gitignored registry (`configs/models.local.yaml`, or the file named by `$RTLBENCH_EXTRA_MODELS`). Results record the adapter path as written and its SHA-256.
 - **a prompt**: a YAML file in `prompts/` with `system` and `user`; placeholders `{spec}`, `{spec_rstrip}`, `{top}`.
 - **a dataset**: a loader in `rtlbench/datasets/` returning `Problem(id, spec, top, test, ref)`.
 - **a flow**: a function in `rtlbench/flows/` (e.g. a repair loop that feeds compile/simulation errors back).

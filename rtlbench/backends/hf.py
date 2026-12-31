@@ -3,6 +3,8 @@
 Both apply the model's chat template, seed torch per sample, and cut the reply at the first end token.
 """
 
+import hashlib
+import os
 import time
 
 import torch
@@ -20,8 +22,17 @@ def _cut(text: str) -> str:
 
 
 class _HF(Backend):
-    def __init__(self, repo: str, revision: str):
-        self.repo, self.revision = repo, revision
+    def __init__(self, repo: str, revision: str, adapter: str | None = None):
+        self.repo, self.revision, self.adapter = repo, revision, adapter
+
+    def _merge_adapter(self, model):
+        """Merge a PEFT LoRA adapter (path as written in the registry; env vars expanded) into the base weights."""
+        if not self.adapter:
+            return model
+        from peft import PeftModel
+        path = os.path.expandvars(self.adapter)
+        self.adapter_sha256 = hashlib.sha256(open(os.path.join(path, "adapter_model.safetensors"), "rb").read()).hexdigest()
+        return PeftModel.from_pretrained(model, path).merge_and_unload().eval()
 
     def _encode(self, messages):
         enc = self.tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt",
@@ -33,8 +44,11 @@ class _HF(Backend):
 
     def info(self) -> dict:
         import transformers
-        return {"repo": self.repo, "revision": self.revision, "gpu": torch.cuda.get_device_name(0),
-                "torch": torch.__version__, "transformers": transformers.__version__}
+        d = {"repo": self.repo, "revision": self.revision, "gpu": torch.cuda.get_device_name(0),
+             "torch": torch.__version__, "transformers": transformers.__version__}
+        if self.adapter:  # the registry path, unexpanded, so no local path ends up in results
+            d.update(adapter=self.adapter, adapter_sha256=self.adapter_sha256)
+        return d
 
     def close(self):
         del self.model
@@ -49,11 +63,11 @@ class HFAutoregressive(_HF):
     kind = "hf_ar"
     params = {"max_new_tokens", "temperature", "top_p"}
 
-    def __init__(self, repo, revision):
-        super().__init__(repo, revision)
+    def __init__(self, repo, revision, adapter=None):
+        super().__init__(repo, revision, adapter)
         self.tok = AutoTokenizer.from_pretrained(repo, revision=revision)
-        self.model = AutoModelForCausalLM.from_pretrained(repo, revision=revision, torch_dtype=torch.bfloat16,
-                                                          low_cpu_mem_usage=True, device_map="cuda").eval()
+        self.model = self._merge_adapter(AutoModelForCausalLM.from_pretrained(
+            repo, revision=revision, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True, device_map="cuda").eval())
         eos = self.model.generation_config.eos_token_id
         self.eos = set(eos if isinstance(eos, list) else [eos])
 
@@ -164,8 +178,8 @@ class HFDiffusion(_HF):
     kind = "hf_diffusion"
     params = {"max_new_tokens", "steps", "temperature", "top_p", "alg", "alg_temp", "eos_penalty", "log_commits"}
 
-    def __init__(self, repo, revision):
-        super().__init__(repo, revision)
+    def __init__(self, repo, revision, adapter=None):
+        super().__init__(repo, revision, adapter)
         self.tok = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=True)
         if self.tok.chat_template is None:
             # DiffuCoder ships its template as chat_template.jinja, which transformers 4.46 ignores.
@@ -174,6 +188,7 @@ class HFDiffusion(_HF):
         self.model = AutoModel.from_pretrained(repo, revision=revision, torch_dtype=torch.bfloat16,
                                                trust_remote_code=True, low_cpu_mem_usage=True,
                                                device_map="cuda").eval()
+        self.model = self._merge_adapter(self.model)
         self.mask_id = self.model.config.mask_token_id
         assert self.mask_id is not None, "mask_token_id missing from config"
 
